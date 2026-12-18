@@ -3,55 +3,67 @@ import { Link } from 'react-router-dom';
 import { siteConfig } from '../../data/site';
 import { Container } from './Container';
 
+const footerLinkClass =
+  'text-[14px] leading-[1.43] text-[var(--on-surface-variant)] transition-colors duration-150 hover:text-[var(--on-surface)] focus-ring';
+
 export const Footer: React.FC = () => (
-  <footer className="border-t border-[var(--text)]/10 bg-[var(--surface)] py-12 text-[var(--text)]">
+  <footer className="border-t border-[var(--outline)] bg-[var(--background)] py-[40px] min-[601px]:py-[56px] text-[var(--on-surface)]">
     <Container>
-      <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-[32px] sm:grid-cols-2 lg:grid-cols-4 lg:gap-[20px]">
         <div>
-          <Link to="/" className="font-display text-2xl font-semibold text-[var(--dark)]">ExDevX</Link>
-          <p className="mt-3 max-w-xs text-sm leading-relaxed text-[var(--text)]/75">
+          <Link to="/" className="font-display text-[16px] font-medium tracking-[-0.04em] text-[var(--on-surface)] focus-ring">
+            ExDevX
+          </Link>
+          <p className="mt-[12px] max-w-xs text-[14px] leading-[1.43] text-[var(--on-surface-variant)]">
             Web, mobile and AI software development. Based in {siteConfig.address.locality}, {siteConfig.address.region}.
           </p>
         </div>
         <nav aria-label="Footer services">
-          <h2 className="mb-3 text-sm font-semibold text-[var(--dark)]">Services</h2>
-          <ul className="space-y-2 text-sm">
-            {siteConfig.navItems.slice(0, 2).map((item) => <li key={item.href}><Link className="hover:text-[var(--primary)]" to={item.href}>{item.label}</Link></li>)}
-            <li><Link className="hover:text-[var(--primary)]" to="/about">About</Link></li>
+          <h2 className="mb-[12px] text-[14px] font-medium leading-[1.43] text-[var(--on-surface)]">Company</h2>
+          <ul className="space-y-[8px]">
+            {siteConfig.navItems.slice(0, 2).map((item) => (
+              <li key={item.href}>
+                <Link className={footerLinkClass} to={item.href}>{item.label}</Link>
+              </li>
+            ))}
+            <li><Link className={footerLinkClass} to="/about">About</Link></li>
           </ul>
         </nav>
         <nav aria-label="Footer projects">
-          <h2 className="mb-3 text-sm font-semibold text-[var(--dark)]">Work</h2>
-          <ul className="space-y-2 text-sm">
-            <li><Link className="hover:text-[var(--primary)]" to="/work">Selected projects</Link></li>
-            <li><Link className="hover:text-[var(--primary)]" to="/privacy-policy">Privacy policy</Link></li>
-            <li><Link className="hover:text-[var(--primary)]" to="/terms-and-conditions">Terms and conditions</Link></li>
-            <li><Link className="hover:text-[var(--primary)]" to="/cookie-policy">Cookie policy</Link></li>
+          <h2 className="mb-[12px] text-[14px] font-medium leading-[1.43] text-[var(--on-surface)]">Resources</h2>
+          <ul className="space-y-[8px]">
+            <li><Link className={footerLinkClass} to="/work">Selected projects</Link></li>
+            <li><Link className={footerLinkClass} to="/privacy-policy">Privacy policy</Link></li>
+            <li><Link className={footerLinkClass} to="/terms-and-conditions">Terms and conditions</Link></li>
+            <li><Link className={footerLinkClass} to="/cookie-policy">Cookie policy</Link></li>
           </ul>
         </nav>
         <div>
-          <h2 className="mb-3 text-sm font-semibold text-[var(--dark)]">Contact</h2>
-          <ul className="space-y-2 text-sm">
-            <li><a className="hover:text-[var(--primary)]" href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a></li>
-            <li><a className="hover:text-[var(--primary)]" href={`tel:${siteConfig.contact.phone.replace(/\s+/g, '')}`}>{siteConfig.contact.phone}</a></li>
-            <li><a className="hover:text-[var(--primary)]" href={siteConfig.contact.whatsappFormatted} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
-            <li className="flex flex-wrap gap-x-3 pt-1 text-xs">
-              <a className="hover:text-[var(--primary)]" href={siteConfig.social.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-              <a className="hover:text-[var(--primary)]" href={siteConfig.social.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <a className="hover:text-[var(--primary)]" href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+          <h2 className="mb-[12px] text-[14px] font-medium leading-[1.43] text-[var(--on-surface)]">Contact</h2>
+          <ul className="space-y-[8px]">
+            <li><a className={footerLinkClass} href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a></li>
+            <li><a className={footerLinkClass} href={`tel:${siteConfig.contact.phone.replace(/\s+/g, '')}`}>{siteConfig.contact.phone}</a></li>
+            <li><a className={footerLinkClass} href={siteConfig.contact.whatsappFormatted} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+            <li className="flex flex-wrap gap-x-[12px] pt-[4px]">
+              <a className={footerLinkClass} href={siteConfig.social.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a className={footerLinkClass} href={siteConfig.social.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a className={footerLinkClass} href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
             </li>
           </ul>
         </div>
       </div>
-      <button
-        type="button"
-        className="mt-5 text-xs text-[var(--text)]/70 underline underline-offset-4 hover:text-[var(--primary)] focus-ring"
-        onClick={() => window.dispatchEvent(new Event('exdevx:open-cookie-settings'))}
-      >
-        Cookie settings
-      </button>
-      <div className="mt-10 border-t border-[var(--text)]/10 pt-5 text-xs text-[var(--text)]/60">
-        © {new Date().getFullYear()} ExDevX
+
+      <div className="mt-[40px] flex flex-wrap items-center justify-between gap-[12px] border-t border-[var(--outline)] pt-[20px]">
+        <p className="text-[14px] text-[var(--on-surface-variant)]">
+          © {new Date().getFullYear()} ExDevX
+        </p>
+        <button
+          type="button"
+          className="cursor-pointer text-[14px] text-[var(--on-surface-variant)] transition-colors duration-150 hover:text-[var(--on-surface)] focus-ring"
+          onClick={() => window.dispatchEvent(new Event('exdevx:open-cookie-settings'))}
+        >
+          Cookie settings
+        </button>
       </div>
     </Container>
   </footer>

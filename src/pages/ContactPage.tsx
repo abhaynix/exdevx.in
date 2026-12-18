@@ -26,31 +26,56 @@ export const ContactPage: React.FC = () => (
         },
       }}
     />
-    <section className="pt-16 pb-20 border-b border-[var(--text)]/10 bg-[var(--bg)]">
+    <section className="border-b border-[var(--outline)] bg-[var(--background)] pb-[56px] pt-[56px] min-[601px]:pb-[80px] min-[601px]:pt-[80px]">
       <Container>
         <Reveal>
-          <h1 className="font-display text-4xl sm:text-6xl font-medium tracking-tight text-[var(--dark)] max-w-4xl leading-tight">
+          <p className="ds-code mb-[12px]">Contact</p>
+          <h1 className="max-w-[820px] font-display text-[length:var(--type-hero)] font-normal leading-[var(--leading-display-mobile)] tracking-[var(--tracking-display)] text-[var(--on-surface)] text-balance min-[601px]:leading-[var(--leading-display)]">
             Let’s build something great.
           </h1>
-          <p className="mt-6 text-lg text-[var(--text)]/80 max-w-2xl font-sans leading-relaxed">
+          <p className="mt-[20px] max-w-[640px] font-sans text-[length:var(--type-body-lg)] font-[450] leading-[var(--leading-body-lg)] tracking-[var(--tracking-body-lg)] text-[var(--on-surface-variant)]">
             Share a few project details and review the prefilled message in WhatsApp before sending. Prefer email? Use the address below.
           </p>
         </Reveal>
       </Container>
     </section>
-    <Section tone="surface">
+    <Section tone="surface" className="border-t-0 border-b-0">
       <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div className="grid grid-cols-1 items-start gap-[40px] lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Reveal>
-              <div className="p-8 bg-[var(--bg)] border border-[var(--text)]/10 rounded-xs space-y-4">
-                <a href={siteConfig.contact.whatsappFormatted} target="_blank" rel="noopener noreferrer" className="p-4 bg-[var(--surface)] border border-[var(--text)]/10 rounded-xs flex items-center justify-between hover:border-[var(--primary)] transition-colors group focus-ring">
-                  <span className="flex items-center gap-3"><MessageSquare className="w-5 h-5 text-[var(--accent)]" /><span><span className="block font-mono text-xs text-[var(--text)]/50">WhatsApp</span><span className="block font-mono text-sm font-bold text-[var(--dark)]">{siteConfig.contact.phone}</span></span></span>
-                  <ArrowUpRight className="w-4 h-4 text-[var(--primary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              <div className="space-y-[12px] rounded-[20px] bg-[var(--background)] p-[20px] shadow-[var(--shadow-raised)] min-[601px]:p-[24px]">
+                <a
+                  href={siteConfig.contact.whatsappFormatted}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center justify-between rounded-[6px] bg-[var(--surface-container-low)] p-[16px] shadow-[var(--shadow-outline)] transition-colors duration-150 hover:bg-[var(--outline-hover)] focus-ring"
+                >
+                  <span className="flex items-center gap-[12px]">
+                    <MessageSquare className="h-[18px] w-[18px] shrink-0 text-[var(--on-surface)]" aria-hidden="true" />
+                    <span>
+                      <span className="ds-code block text-[var(--on-surface-muted)]">WhatsApp</span>
+                      <span className="block font-sans text-[14px] font-medium leading-[1.43] text-[var(--on-surface)]">
+                        {siteConfig.contact.phone}
+                      </span>
+                    </span>
+                  </span>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--on-surface-variant)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--on-surface)]" aria-hidden="true" />
                 </a>
-                <a href={`mailto:${siteConfig.contact.email}`} className="p-4 bg-[var(--surface)] border border-[var(--text)]/10 rounded-xs flex items-center justify-between hover:border-[var(--primary)] transition-colors group focus-ring">
-                  <span className="flex items-center gap-3"><Mail className="w-5 h-5 text-[var(--primary)]" /><span><span className="block font-mono text-xs text-[var(--text)]/50">Email</span><span className="block font-mono text-sm font-bold text-[var(--dark)]">{siteConfig.contact.email}</span></span></span>
-                  <ArrowUpRight className="w-4 h-4 text-[var(--primary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                <a
+                  href={`mailto:${siteConfig.contact.email}`}
+                  className="group flex items-center justify-between rounded-[6px] bg-[var(--surface-container-low)] p-[16px] shadow-[var(--shadow-outline)] transition-colors duration-150 hover:bg-[var(--outline-hover)] focus-ring"
+                >
+                  <span className="flex items-center gap-[12px]">
+                    <Mail className="h-[18px] w-[18px] shrink-0 text-[var(--on-surface)]" aria-hidden="true" />
+                    <span>
+                      <span className="ds-code block text-[var(--on-surface-muted)]">Email</span>
+                      <span className="block font-sans text-[14px] font-medium leading-[1.43] text-[var(--on-surface)]">
+                        {siteConfig.contact.email}
+                      </span>
+                    </span>
+                  </span>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--on-surface-variant)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--on-surface)]" aria-hidden="true" />
                 </a>
               </div>
             </Reveal>

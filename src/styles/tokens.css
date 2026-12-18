@@ -1,117 +1,183 @@
 /*
- * ExDevX tokens. One source of truth.
- * Dark is the brand: #08090C ground, #C5C7CC text. Every neutral below is
- * tinted toward that cool blue-black (hue ~250) so none lands on a stock
- * Tailwind gray/zinc/slate/neutral shade. Bronze #A27B3E is the single accent.
+ * Design System Tokens — Light Monochrome (Vercel design.md)
+ * Snow (#FAFAFA) canvas, Charcoal (#171717) ink, Slate (#4D4D4D) secondary,
+ * Gray (#8F8F8F) metadata-only muted, White (#FFFFFF) raised surfaces,
+ * Mist (#EBEBEB) containers, Near Black 8% (#00000014) hairlines, Blue (#0068D6) accent.
+ * Typography: GeistSans (via Geist Variable) and Geist Mono.
  */
 :root {
-  --radius: 0.625rem;
+  /* Core palette (10 roles) */
+  --ds-background-200: #FAFAFA;
+  --background: #FAFAFA;
+  --ds-surface: #FAFAFA;
+  --on-surface: #171717;
+  --on-background: #171717;
+  --on-surface-variant: #4D4D4D;
+  --on-surface-muted: #8F8F8F;
+  --surface-container-low: #FFFFFF;
+  --surface-container: #EBEBEB;
+  --outline: #00000014;
+  --primary: #171717;
+  --primary-hover: #383838;
+  --on-primary: #FFFFFF;
+  --secondary-accent: #0068D6;
+  --outline-hover: #F2F2F2;
+  --dropdown-triangle-stroke: #FFFFFF;
 
-  /* Light theme: cool paper, same tint, darker bronze for text contrast. */
-  --background: #f1f2f4;
-  --background-secondary: #fafafb;
-  --surface-hover: #e6e8ec;
-  --text-primary: #14161b;
-  --text-secondary: #5a5f6a;
-  --accent-primary: #14161b;
-  --accent: #7a5a25;
-  --accent-hover: #664a1c;
-  --accent-bright: #664a1c;
-  --on-accent: #fafafb;
-  --border: rgba(20, 22, 27, .14);
-  --control-border: #8a8f9a;
-  --focus-ring: #664a1c;
-  --success: #4ade80;
-  --success-bg: rgba(74, 222, 128, .1);
-  --success-border: rgba(74, 222, 128, .4);
-  --warning: #fbbf24;
-  --error: #fb7185;
-  --error-bg: rgba(251, 113, 133, .1);
-  --error-border: rgba(251, 113, 133, .4);
+  /* Shapes */
+  --rounded-sm: 4px;
+  --rounded-md: 6px;
+  --rounded-lg: 20px;
+  --radius: 6px;
 
-  /* Compatibility aliases used by existing components. */
-  --bg: var(--background);
-  --surface: var(--background-secondary);
-  --text: var(--text-primary);
-  --primary: #14161b;
-  --dark: #14161b;
-  --muted: var(--text-secondary);
+  /* Spacing scale (measured steps: 2, 6, 12, 20, 40) */
+  --space-xs: 2px;
+  --space-sm: 6px;
+  --space-md: 12px;
+  --space-lg: 20px;
+  --space-xl: 40px;
+  --space-gutter: 20px;
 
-  /* One family. Onest carries body and headlines; Geist Mono stays for code. */
-  --font-display: "Onest Variable", "Onest", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Onest Variable", "Onest", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Elevation & depth */
+  --shadow-raised:
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+    rgba(0, 0, 0, 0.08) 0px 0px 0px 1px,
+    rgba(0, 0, 0, 0.04) 0px 2px 2px 0px,
+    rgb(250, 250, 250) 0px 0px 0px 1px;
+  --shadow-outline:
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+    rgb(235, 235, 235) 0px 0px 0px 1px;
 
-  --type-hero: clamp(2.5rem, 5.2vw, 4.5rem);
-  --type-section: clamp(2rem, 4vw, 3.25rem);
-  --type-card: clamp(1.25rem, 2vw, 1.5rem);
-  --type-body: clamp(0.9375rem, 1vw, 1.0625rem);
+  /* Motion */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-decelerate: cubic-bezier(0, 0, 0.2, 1);
+  --duration-fast: 100ms;
+  --duration-base: 150ms;
+  --duration-medium: 200ms;
+  --duration-slow: 500ms;
+
+  /* Typography */
+  --font-display: "GeistSans", "Geist Variable", "GeistSans Fallback", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "GeistSans", "Geist Variable", "GeistSans Fallback", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --type-hero: clamp(3rem, 4.5vw, 4rem);
+  --type-section: clamp(2rem, 3.9vw, 3.5rem);
+  --type-body-lg: clamp(1.125rem, 1.75vw, 1.5rem);
+  --type-card: 1.5rem;
+  --type-body: 1rem;
+  --type-label-md: 1rem;
   --type-nav: 0.875rem;
+  --type-label-sm: 0.875rem;
   --type-meta: 0.75rem;
-  --weight-display: 600;
-  --weight-body: 400;
-  --leading-display: 1.08;
-  --leading-body: 1.65;
-  --tracking-display: -0.025em;
 
-  --foreground: #14161b;
-  --card: #fafafb;
-  --card-foreground: #14161b;
-  --popover: #fafafb;
-  --popover-foreground: #14161b;
-  --primary-foreground: #fafafb;
-  --secondary: #e6e8ec;
-  --secondary-foreground: #14161b;
-  --muted-foreground: #5a5f6a;
-  --accent-foreground: #14161b;
-  --destructive: #b42318;
-  --input: rgba(20, 22, 27, .2);
-  --ring: #664a1c;
-  --brand: #a27b3e;
-  --highlight: #664a1c;
-  --card-edge: rgba(20, 22, 27, .14);
-  --card-edge-hover: rgba(20, 22, 27, .3);
-  --card-fill: #fafafb;
+  --weight-display: 400;
+  --weight-heading: 450;
+  --weight-medium: 500;
+  --weight-body: 400;
+
+  --leading-display: 1;
+  --leading-display-mobile: 1.17;
+  --leading-body-lg: 1.33;
+  --leading-body: 1.5;
+  --leading-label-sm: 1.43;
+  --leading-code: 1.67;
+
+  --tracking-display: -0.06em;
+  --tracking-body-lg: -0.04em;
+
+  /* Semantic & compatibility aliases */
+  --bg: var(--background);
+  --surface: var(--surface-container-low);
+  --background-secondary: var(--surface-container-low);
+  --surface-hover: var(--outline-hover);
+  --text-primary: var(--on-surface);
+  --text-secondary: var(--on-surface-variant);
+  --text-muted: var(--on-surface-muted);
+  --text: var(--on-surface);
+  --dark: var(--on-surface);
+  --muted: var(--on-surface-variant);
+  --muted-foreground: var(--on-surface-variant);
+  --border: var(--outline);
+  --control-border: #EBEBEB;
+  --control-border-hover: rgba(0, 0, 0, 0.24);
+  --focus-ring: var(--secondary-accent);
+  --ring: var(--secondary-accent);
+
+  --accent-primary: var(--primary);
+  --accent: var(--surface-container);
+  --accent-hover: var(--primary-hover);
+  --accent-bright: var(--primary);
+  --on-accent: var(--on-primary);
+  --brand: var(--primary);
+  --highlight: var(--primary);
+
+  --foreground: var(--on-surface);
+  --card: var(--surface-container-low);
+  --card-foreground: var(--on-surface);
+  --popover: var(--surface-container-low);
+  --popover-foreground: var(--on-surface);
+  --primary-foreground: var(--on-primary);
+  --secondary: var(--surface-container);
+  --secondary-foreground: var(--on-surface);
+  --accent-foreground: var(--on-surface);
+  --input: rgba(0, 0, 0, 0.14);
+  --card-edge: var(--outline);
+  --card-edge-hover: rgba(0, 0, 0, 0.2);
+  --card-fill: var(--surface-container-low);
+
+  /* Accessible semantic feedback */
+  --success: #171717;
+  --success-bg: #FFFFFF;
+  --success-border: #EBEBEB;
+  --warning: #4D4D4D;
+  --error: #B42318;
+  --error-bg: #FFFFFF;
+  --error-border: rgba(180, 35, 24, 0.3);
+  --destructive: #B42318;
 }
 
+/* Monochrome dark parity fallback if theme is explicitly switched */
 .dark {
-  --background: #08090c;
-  --background-secondary: #0e1015;
-  --surface-hover: #151821;
-  --text-primary: #c5c7cc;
-  --text-secondary: #8e929c;
-  --accent-primary: #e4e6ea;
-  --accent: #a27b3e;
-  --accent-hover: #d8b77d;
-  --accent-bright: #c9a367;
-  --on-accent: #08090c;
-  --border: rgba(197, 199, 204, .12);
-  --control-border: #5b606b;
-  --focus-ring: #c9a367;
+  --ds-background-200: #0A0A0A;
+  --background: #0A0A0A;
+  --ds-surface: #0A0A0A;
+  --on-surface: #EDEDED;
+  --on-background: #EDEDED;
+  --on-surface-variant: #A1A1A1;
+  --on-surface-muted: #737373;
+  --surface-container-low: #141414;
+  --surface-container: #1F1F1F;
+  --outline: rgba(255, 255, 255, 0.12);
+  --primary: #EDEDED;
+  --primary-hover: #CCCCCC;
+  --on-primary: #0A0A0A;
+  --secondary-accent: #52A8FF;
+  --outline-hover: #1F1F1F;
+  --dropdown-triangle-stroke: #141414;
 
-  --bg: var(--background);
-  --surface: var(--background-secondary);
-  --text: var(--text-primary);
-  --primary: #e4e6ea;
-  --dark: #edeef1;
-  --muted: var(--text-secondary);
+  --shadow-raised:
+    0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 2px 4px 0 rgba(0, 0, 0, 0.4);
+  --shadow-outline: 0 0 0 1px rgba(255, 255, 255, 0.14);
 
-  --foreground: #c5c7cc;
-  --card: #0e1015;
-  --card-foreground: #c5c7cc;
-  --popover: #0e1015;
-  --popover-foreground: #c5c7cc;
-  --primary-foreground: #08090c;
-  --secondary: #151821;
-  --secondary-foreground: #c5c7cc;
-  --muted-foreground: #8e929c;
-  --accent-foreground: #08090c;
-  --destructive: #f0707a;
-  --input: rgba(197, 199, 204, .16);
-  --ring: #c9a367;
-  --brand: #a27b3e;
-  --highlight: #c9a367;
-  --card-edge: rgba(197, 199, 204, .12);
-  --card-edge-hover: rgba(197, 199, 204, .28);
-  --card-fill: #0e1015;
+  --control-border: rgba(255, 255, 255, 0.16);
+  --control-border-hover: rgba(255, 255, 255, 0.32);
+  --input: rgba(255, 255, 255, 0.16);
+  --card-edge: rgba(255, 255, 255, 0.12);
+  --card-edge-hover: rgba(255, 255, 255, 0.24);
+
+  --success: #EDEDED;
+  --success-bg: #141414;
+  --success-border: rgba(255, 255, 255, 0.14);
+  --error: #F87171;
+  --error-bg: #141414;
+  --error-border: rgba(248, 113, 113, 0.35);
+  --destructive: #F87171;
 }

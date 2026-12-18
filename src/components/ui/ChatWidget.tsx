@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { MessageSquare, X, Send, Bot, User, Loader2, Sparkles, ArrowUpRight, RotateCcw } from 'lucide-react';
+import { MessageSquare, X, Send, Bot, User, Loader2, ArrowUpRight, RotateCcw } from 'lucide-react';
 import { siteConfig } from '../../data/site';
 import { Dialog } from '../../../components/ui/dialog';
 
@@ -51,7 +51,7 @@ function FormattedMessage({ text }: { text: string }) {
             {parts.map((part, pIdx) => {
               if (part.startsWith('**') && part.endsWith('**')) {
                 return (
-                  <strong key={pIdx} className="font-semibold text-[var(--dark)]">
+                  <strong key={pIdx} className="font-semibold text-[var(--on-surface)]">
                     {part.slice(2, -2)}
                   </strong>
                 );
@@ -207,189 +207,165 @@ export const ChatWidget: React.FC = () => {
 
   return (
     <div className="print:hidden font-sans">
-      {/* ── Floating Chat Button ── */}
       {!isOpen && (
         <button
           ref={triggerRef}
           type="button"
           onClick={() => setIsOpen(true)}
-          className="group fixed bottom-6 right-6 z-50 flex items-center gap-2.5 rounded-none rounded-tr-lg rounded-bl-lg border border-[var(--border)] bg-[var(--primary)] px-3 py-3 text-[var(--bg)] transition-colors duration-200 hover:bg-[var(--surface-hover)] sm:px-5 sm:py-3.5"
+          className="fixed bottom-[20px] right-[20px] z-50 inline-flex h-10 cursor-pointer items-center gap-[8px] rounded-[6px] bg-[var(--primary)] px-[14px] text-[14px] font-medium text-[var(--on-primary)] shadow-[var(--shadow-raised)] transition-colors duration-150 hover:bg-[var(--primary-hover)] focus-ring"
           aria-label="Open ExDevX AI assistant"
           aria-expanded={isOpen}
         >
-          <div className="relative">
-            <MessageSquare className="w-5 h-5 text-[var(--bg)]" />
-            <span className="chat-status-indicator absolute -top-1 -right-1 size-2.5 rounded-full border border-[var(--primary)] bg-[var(--accent)]" />
-          </div>
-          <span className="hidden text-xs font-sans font-semibold tracking-wide sm:inline sm:text-sm">
-            AI'x
-          </span>
+          <MessageSquare className="size-4 text-[var(--on-primary)]" aria-hidden="true" />
+          <span className="hidden sm:inline">Ask ExDevX</span>
         </button>
       )}
 
-      {/* ── Responsive Chat Panel ── */}
       {isOpen && (
         <Dialog
           open={isOpen}
           onClose={() => setIsOpen(false)}
           title="ExDevX Assistant"
-          className="fixed bottom-4 right-4 z-50 flex h-[660px] max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-none flex-col overflow-hidden rounded-sm border border-[var(--text)]/15 bg-[var(--surface)] p-0 shadow-none sm:bottom-6 sm:right-6 sm:h-[600px] sm:w-[420px] [&>h2:first-child]:sr-only"
+          className="fixed bottom-[12px] right-[12px] z-50 flex h-[620px] max-h-[calc(100dvh-24px)] w-[calc(100vw-24px)] max-w-none flex-col overflow-hidden rounded-[20px] bg-[var(--surface-container-low)] p-0 shadow-[var(--shadow-raised)] sm:bottom-[20px] sm:right-[20px] sm:h-[580px] sm:w-[400px] [&>h2:first-child]:sr-only"
         >
           <div ref={panelRef} className="flex min-h-0 flex-1 flex-col overflow-hidden">
-          {/* Header */}
-          <div className="border-b border-[var(--text)]/10 bg-[var(--surface-hover)] px-5 py-2 text-[var(--text)]">
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex min-w-0 items-center gap-3">
-                <div className="flex size-8 shrink-0 items-center justify-center rounded-full border border-[var(--border)] font-display text-sm font-bold text-[var(--text)]">
-                  <Bot className="size-4" />
+            <div className="flex items-center justify-between gap-[12px] border-b border-[var(--outline)] bg-[var(--surface-container-low)] px-[16px] py-[10px]">
+              <div className="flex min-w-0 items-center gap-[10px]">
+                <div className="flex size-8 shrink-0 items-center justify-center rounded-[6px] bg-[var(--background)] text-[var(--on-surface)] shadow-[var(--shadow-outline)]">
+                  <Bot className="size-4" aria-hidden="true" />
                 </div>
-                <div className="min-w-0">
-                  <div className="flex items-center gap-1.5">
-                    <h3 className="font-display text-sm font-semibold leading-5 text-[var(--text)]">
-                      ExDevX Assistant
-                    </h3>
-                    <span className="inline-block size-1.5 shrink-0 rounded-full border border-[var(--success)]" />
-                  </div>
-                </div>
+                <h3 className="truncate font-display text-[14px] font-medium leading-[1.43] text-[var(--on-surface)]">
+                  ExDevX Assistant
+                </h3>
               </div>
 
-              <div className="flex shrink-0 items-center gap-1">
+              <div className="flex shrink-0 items-center gap-[2px]">
                 <button
                   type="button"
                   onClick={resetChat}
                   title="Restart conversation"
-                  className="flex size-11 items-center justify-center rounded-xs text-[var(--text)]/70 transition-colors hover:text-[var(--text)] focus-ring-dark"
+                  className="flex size-9 cursor-pointer items-center justify-center rounded-[6px] text-[var(--on-surface-variant)] transition-colors duration-150 hover:bg-[var(--outline-hover)] hover:text-[var(--on-surface)] focus-ring"
                   aria-label="Restart conversation"
                 >
-                  <RotateCcw className="size-4" />
+                  <RotateCcw className="size-4" aria-hidden="true" />
                 </button>
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}
-                  className="flex size-11 items-center justify-center rounded-xs text-[var(--text)]/70 transition-colors hover:text-[var(--text)] focus-ring-dark"
+                  className="flex size-9 cursor-pointer items-center justify-center rounded-[6px] text-[var(--on-surface-variant)] transition-colors duration-150 hover:bg-[var(--outline-hover)] hover:text-[var(--on-surface)] focus-ring"
                   aria-label="Close chat panel"
                 >
-                  <X className="size-4" />
+                  <X className="size-4" aria-hidden="true" />
                 </button>
               </div>
             </div>
-          </div>
 
-          {/* Conversation Thread */}
-          <div className="flex-1 overflow-y-auto overscroll-contain space-y-3 bg-[var(--bg)]/40 p-4">
-            {messages.map((msg) => {
-              const isUser = msg.role === 'user';
-              return (
-                <div
-                  key={msg.id}
-                  className={`flex items-start gap-2.5 ${isUser ? 'flex-row-reverse' : 'flex-row'}`}
-                >
-                  {/* Avatar mark */}
+            <div className="flex-1 space-y-[12px] overflow-y-auto overscroll-contain bg-[var(--background)] p-[16px]">
+              {messages.map((msg) => {
+                const isUser = msg.role === 'user';
+                return (
                   <div
-                    className={`w-6 h-6 rounded-xs flex items-center justify-center text-xs shrink-0 mt-0.5 ${
-                      isUser
-                        ? 'bg-[var(--surface-hover)] text-[var(--text)] border border-[var(--border)]'
-                        : 'bg-[var(--surface)] text-[var(--text)] border border-[var(--text)]/10 font-bold'
-                    }`}
-                    aria-hidden="true"
+                    key={msg.id}
+                    className={`flex items-start gap-[10px] ${isUser ? 'flex-row-reverse' : 'flex-row'}`}
                   >
-                    {isUser ? <User className="w-3 h-3" /> : <Bot className="w-3.5 h-3.5" />}
-                  </div>
-
-                  <div className={`flex max-w-[85%] min-w-0 flex-col ${isUser ? 'items-end' : 'items-start'}`}>
                     <div
-                      className={`max-w-full rounded-lg border border-[var(--text)]/10 p-3.5 text-xs leading-relaxed sm:text-sm ${
+                      className={`mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-[6px] ${
                         isUser
-                          ? 'bg-[var(--surface-hover)] text-[var(--text)]'
-                          : 'bg-[var(--surface)] text-[var(--text)]'
+                          ? 'bg-[var(--surface-container)] text-[var(--on-surface)]'
+                          : 'bg-[var(--surface-container-low)] text-[var(--on-surface)] shadow-[var(--shadow-outline)]'
                       }`}
+                      aria-hidden="true"
                     >
-                      {isUser ? (
-                        <p className="whitespace-pre-wrap break-words">{msg.content}</p>
-                      ) : (
-                        <FormattedMessage text={msg.content} />
-                      )}
+                      {isUser ? <User className="size-3" /> : <Bot className="size-3.5" />}
                     </div>
-                    <div className={`mt-1.5 px-1 text-[10px] font-mono leading-4 text-[var(--text-secondary)] ${isUser ? 'text-right' : 'text-left'}`}>
-                      {msg.timestamp}
+
+                    <div className={`flex max-w-[84%] min-w-0 flex-col ${isUser ? 'items-end' : 'items-start'}`}>
+                      <div
+                        className={`max-w-full rounded-[6px] px-[12px] py-[10px] text-[14px] leading-[1.43] ${
+                          isUser
+                            ? 'bg-[var(--surface-container)] text-[var(--on-surface)]'
+                            : 'bg-[var(--surface-container-low)] text-[var(--on-surface)] shadow-[var(--shadow-outline)]'
+                        }`}
+                      >
+                        {isUser ? (
+                          <p className="whitespace-pre-wrap break-words">{msg.content}</p>
+                        ) : (
+                          <FormattedMessage text={msg.content} />
+                        )}
+                      </div>
+                      <div className={`mt-[4px] px-[2px] font-mono text-[11px] leading-[1.4] text-[var(--on-surface-muted)] ${isUser ? 'text-right' : 'text-left'}`}>
+                        {msg.timestamp}
+                      </div>
                     </div>
                   </div>
+                );
+              })}
+
+              {messages.length === 1 && (
+                <div className="space-y-[8px] pt-[4px]">
+                  <p className="ds-code">Suggested inquiries</p>
+                  <div className="flex flex-wrap gap-[6px]">
+                    {SUGGESTED_PROMPTS.map((prompt) => (
+                      <button
+                        key={prompt}
+                        type="button"
+                        onClick={() => handlePromptClick(prompt)}
+                        className="group inline-flex min-h-9 max-w-full cursor-pointer items-center gap-[6px] rounded-[6px] bg-[var(--surface-container-low)] px-[10px] py-[6px] text-left text-[14px] leading-[1.43] text-[var(--on-surface)] shadow-[var(--shadow-outline)] transition-colors duration-150 hover:bg-[var(--outline-hover)] focus-ring"
+                      >
+                        <span className="break-words">{prompt}</span>
+                        <ArrowUpRight className="size-3.5 shrink-0 text-[var(--on-surface-variant)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              );
-            })}
+              )}
 
-            {/* Suggested Prompts (Shown on first load) */}
-            {messages.length === 1 && (
-              <div className="space-y-3 pt-1 pb-1">
-                <div className="flex items-center gap-2 text-xs font-mono text-[var(--text-secondary)]">
-                  <Sparkles className="w-3 h-3 text-[var(--text-secondary)]" />
-                  <span>Suggested inquiries</span>
+              {isLoading && (
+                <div className="flex items-center gap-[8px] pl-[34px] text-[14px] text-[var(--on-surface-variant)]">
+                  <Loader2 className="size-3.5 animate-spin text-[var(--on-surface)]" aria-hidden="true" />
+                  <span>Thinking…</span>
                 </div>
-                <div className="flex flex-wrap gap-2">
-                  {SUGGESTED_PROMPTS.map((prompt) => (
-                    <button
-                      key={prompt}
-                      type="button"
-                      onClick={() => handlePromptClick(prompt)}
-                      className="group inline-flex min-h-11 max-w-full items-center gap-2 rounded-md border border-[var(--text)]/10 bg-[var(--surface)] px-3 py-2 text-left text-xs leading-4 text-[var(--text)] transition-[border-color,background-color] hover:border-[var(--border)] hover:bg-[var(--surface-hover)] focus-ring"
-                    >
-                      <span className="break-words">{prompt}</span>
-                      <ArrowUpRight className="size-3 shrink-0 text-[var(--primary)] opacity-0 transition-opacity group-hover:opacity-100" />
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
+              )}
 
-            {/* Loading Indicator */}
-            {isLoading && (
-              <div className="flex items-center gap-2 text-xs text-[var(--text)]/70 pl-8 font-mono">
-                <Loader2 className="w-3.5 h-3.5 animate-spin text-[var(--primary)]" />
-                <span>ExDevX assistant is typing…</span>
-              </div>
-            )}
+              <div ref={messagesEndRef} />
+            </div>
 
-            <div ref={messagesEndRef} />
-          </div>
-
-          {/* Quick Actions Footer strip */}
-          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-[var(--text)]/10 bg-[var(--surface)] px-5 py-2.5 text-xs font-mono text-[var(--text-secondary)]">
-            <span>Direct WhatsApp:</span>
-            <a
-              href={siteConfig.contact.whatsappFormatted}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-8 shrink-0 items-center gap-1 font-semibold text-[var(--primary)] hover:underline focus-ring"
-            >
-              {siteConfig.contact.phone}
-              <ArrowUpRight className="size-3" />
-            </a>
-          </div>
-
-          {/* Input Bar */}
-          <div className="p-3 bg-[var(--surface)] border-t border-[var(--text)]/10">
-            <form onSubmit={handleFormSubmit} className="flex items-center gap-2">
-              <input
-                ref={inputRef}
-                type="text"
-                value={inputValue}
-                maxLength={2000}
-                onChange={(e) => setInputValue(e.target.value)}
-                placeholder="Ask about services, timelines, pricing…"
-                disabled={isLoading}
-                aria-label="Message ExDevX Assistant"
-                className="flex-1 bg-[var(--bg)] border border-[var(--control-border)] px-3 py-2 text-xs sm:text-sm text-[var(--text)] rounded-xs focus-ring placeholder:text-[var(--text-secondary)] disabled:opacity-50"
-              />
-              <button
-                type="submit"
-                disabled={!inputValue.trim() || isLoading}
-                aria-label="Send message"
-                className="rounded-none rounded-tr-md rounded-bl-md border border-[var(--border)] bg-[var(--primary)] p-2 font-semibold text-[var(--bg)] transition-colors hover:bg-[var(--surface-hover)] disabled:pointer-events-none disabled:opacity-40 focus-ring flex shrink-0 items-center justify-center sm:px-3 sm:py-2"
+            <div className="flex flex-wrap items-center justify-between gap-x-[12px] gap-y-[4px] border-t border-[var(--outline)] bg-[var(--surface-container-low)] px-[16px] py-[10px] text-[13px] text-[var(--on-surface-variant)]">
+              <span>Direct WhatsApp</span>
+              <a
+                href={siteConfig.contact.whatsappFormatted}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex shrink-0 items-center gap-1 font-medium text-[var(--on-surface)] transition-colors duration-150 hover:text-[var(--on-surface-variant)] focus-ring"
               >
-                <Send className="w-4 h-4" />
-              </button>
-            </form>
-          </div>
+                {siteConfig.contact.phone}
+                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              </a>
+            </div>
+
+            <div className="border-t border-[var(--outline)] bg-[var(--surface-container-low)] p-[12px]">
+              <form onSubmit={handleFormSubmit} className="flex items-center gap-[8px]">
+                <input
+                  ref={inputRef}
+                  type="text"
+                  value={inputValue}
+                  maxLength={2000}
+                  onChange={(e) => setInputValue(e.target.value)}
+                  placeholder="Ask about services, timelines…"
+                  disabled={isLoading}
+                  aria-label="Message ExDevX Assistant"
+                  className="h-10 flex-1 rounded-[6px] bg-[var(--background)] px-[12px] text-[14px] text-[var(--on-surface)] shadow-[var(--shadow-outline)] transition-shadow duration-150 placeholder:text-[var(--on-surface-muted)] focus:outline-2 focus:outline-offset-0 focus:outline-[var(--focus-ring)] disabled:opacity-50"
+                />
+                <button
+                  type="submit"
+                  disabled={!inputValue.trim() || isLoading}
+                  aria-label="Send message"
+                  className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-[6px] bg-[var(--primary)] text-[var(--on-primary)] transition-colors duration-150 hover:bg-[var(--primary-hover)] disabled:pointer-events-none disabled:opacity-40 focus-ring"
+                >
+                  <Send className="size-4" aria-hidden="true" />
+                </button>
+              </form>
+            </div>
           </div>
         </Dialog>
       )}

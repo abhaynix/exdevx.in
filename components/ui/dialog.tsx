@@ -88,9 +88,9 @@ function Dialog({
   if (!open || !mounted) return null
 
   return createPortal(
-    <div className="fixed inset-0 z-[100] grid place-items-center p-4" role="presentation">
+    <div className="fixed inset-0 z-[100] grid place-items-center p-[20px]" role="presentation">
       <div
-        className="absolute inset-0 bg-background/80 motion-safe:animate-chai-fade"
+        className="absolute inset-0 bg-black/25 motion-safe:animate-chai-fade"
         onClick={() => !busy && onClose()}
         aria-hidden="true"
       />
@@ -103,15 +103,15 @@ function Dialog({
         tabIndex={-1}
         data-slot="dialog"
         className={cn(
-          'relative w-full max-w-md rounded-2xl border border-card-edge-hover bg-card p-6 text-card-foreground outline-none motion-safe:animate-chai-pop',
+          'relative w-full max-w-md rounded-[20px] bg-[var(--surface-container-low)] p-[20px] text-[var(--on-surface)] shadow-[var(--shadow-raised)] outline-none motion-safe:animate-chai-pop',
           className,
         )}
       >
-        <h2 id={titleId} className="font-display text-lg leading-snug font-semibold">
+        <h2 id={titleId} className="font-display text-[18px] leading-[1.33] font-medium tracking-[-0.02em] text-[var(--on-surface)]">
           {title}
         </h2>
         {description && (
-          <div id={bodyId} className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          <div id={bodyId} className="mt-[6px] text-[14px] leading-[1.43] text-[var(--on-surface-variant)]">
             {description}
           </div>
         )}

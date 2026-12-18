@@ -15,46 +15,28 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
   title,
   description,
   align = 'left',
-  tone = 'light',
   className,
 }) => {
-  const isDark = tone === 'dark';
-
   return (
     <div
       className={cn(
-        'max-w-3xl mb-12 sm:mb-16',
+        'mb-[40px] max-w-[720px]',
         align === 'center' ? 'mx-auto text-center' : 'text-left',
         className
       )}
     >
       {tag && (
-        <div
-          className={cn(
-            'text-xs font-mono tracking-wide mb-3 font-semibold',
-            isDark ? 'text-[var(--accent-hover)]' : 'text-[var(--primary)]'
-          )}
-        >
+        <p className="ds-code mb-[12px]">
           {tag}
-        </div>
+        </p>
       )}
 
-      <h2
-        className={cn(
-          'font-display text-[length:var(--type-section)] font-semibold tracking-tight leading-[var(--leading-display)]',
-          isDark ? 'text-[var(--text-primary)]' : 'text-[var(--primary)]'
-        )}
-      >
+      <h2 className="font-display text-[length:var(--type-section)] font-[450] leading-[var(--leading-display)] tracking-[var(--tracking-display)] text-[var(--on-surface)] text-balance">
         {title}
       </h2>
 
       {description && (
-        <p
-          className={cn(
-            'mt-4 text-base sm:text-lg leading-relaxed font-sans',
-            isDark ? 'text-[var(--text-secondary)]' : 'text-[var(--text)]/80'
-          )}
-        >
+        <p className="mt-[12px] font-sans text-[16px] leading-[1.5] text-[var(--on-surface-variant)] text-pretty">
           {description}
         </p>
       )}

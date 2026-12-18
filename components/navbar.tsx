@@ -5,25 +5,12 @@ import { Link } from 'react-router-dom'
 
 import { cn } from '@/lib/utils'
 import { MenuGlyph, MenuToggle, menuToggleClass } from '@/components/menu-toggle'
-import { ThemeSwitcher } from '@/components/theme-switcher'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 
 export type NavLink = { label: string; href: string; external?: boolean; icon?: React.ReactNode }
 export type NavItem = { label: string; description?: string; href: string; icon?: React.ReactNode; active?: boolean }
 export type NavGroup = { label: string; href?: string; items?: NavItem[]; columns?: 1 | 2; active?: boolean }
 
-/**
- * The site header in both chaicode layouts. Sticky and transparent; the blur
- * arrives only once the page has scrolled (navigation/navbar/index.tsx).
- *
- * - `layout="menu"` (chaicode.com): logo on the left; the theme switcher and
- *   a menu button holding every link on the right.
- * - `layout="inline"` (Chai Prep): logo plus dropdown groups on the left,
- *   `actions` (sign in, avatar) on the right. Better for a product with many
- *   sections. Below lg the groups fold into a panel under the menu button.
- *
- * Links are plain <a> elements; swap in your router's Link if you have one.
- */
 export function Navbar({
   logo,
   layout = 'menu',
@@ -32,14 +19,10 @@ export function Navbar({
   actions,
   className,
 }: {
-  /** Usually <a href="/" aria-label="Home"><Logo /></a>. */
   logo: React.ReactNode
   layout?: 'menu' | 'inline'
-  /** For the menu layout. */
   links?: NavLink[]
-  /** For the inline layout: a group with `items` opens a menu, one with only `href` is a link. */
   groups?: NavGroup[]
-  /** Right-hand side extras, such as a sign-in button. */
   actions?: React.ReactNode
   className?: string
 }) {
@@ -57,36 +40,46 @@ export function Navbar({
     <header
       data-scrolled={scrolled}
       className={cn(
-        'sticky inset-x-0 top-0 z-50 bg-transparent transition-[backdrop-filter,background-color] duration-300 ease-in-out',
-        'data-[scrolled=true]:bg-background/60 data-[scrolled=true]:backdrop-blur-md',
+        'sticky inset-x-0 top-0 z-50',
         className,
       )}
     >
-      <nav aria-label="Main" className="flex w-full items-center justify-between gap-5 px-6 py-5 sm:px-12">
-        <div className="flex items-center gap-6">
+      <nav
+        aria-label="Main"
+        className="mx-auto flex h-16 w-full max-w-[1200px] items-center justify-between gap-[20px] px-[20px] min-[880px]:grid min-[880px]:grid-cols-[1fr_auto_1fr]"
+      >
+        <div className="flex items-center justify-self-start">
           {logo}
-          {layout === 'inline' && (
-            <div className="hidden items-center gap-0.5 lg:flex">
-              {groups.map((g) =>
-                g.items?.length ? (
-                  <NavMenu key={g.label} group={g} />
-                ) : (
-                  <Link key={g.label} to={g.href ?? '/'} className={navLink} data-active={g.active || undefined} aria-current={g.active ? 'page' : undefined}>
-                    {g.label}
-                  </Link>
-                ),
-              )}
-            </div>
-          )}
         </div>
 
-        <div className="flex items-center gap-2 lg:gap-4">
+        {layout === 'inline' ? (
+          <div className="hidden items-center justify-self-center gap-[24px] min-[880px]:flex">
+            {groups.map((g) =>
+              g.items?.length ? (
+                <NavMenu key={g.label} group={g} />
+              ) : (
+                <Link
+                  key={g.label}
+                  to={g.href ?? '/'}
+                  className={navLink}
+                  data-active={g.active || undefined}
+                  aria-current={g.active ? 'page' : undefined}
+                >
+                  {g.label}
+                </Link>
+              ),
+            )}
+          </div>
+        ) : (
+          <div />
+        )}
+
+        <div className="flex items-center justify-self-end gap-[12px]">
           {actions}
-          <ThemeSwitcher />
           {layout === 'menu' ? (
             <MenuDropdown links={links} />
           ) : (
-            <MenuToggle open={mobileOpen} onClick={() => setMobileOpen((v) => !v)} className="lg:hidden" />
+            <MenuToggle open={mobileOpen} onClick={() => setMobileOpen((v) => !v)} className="min-[880px]:hidden" />
           )}
         </div>
       </nav>
@@ -94,36 +87,55 @@ export function Navbar({
       <AnimatePresence>
         {layout === 'inline' && mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, transform: 'translateY(-6px)' }}
+            initial={{ opacity: 0, transform: 'translateY(-4px)' }}
             animate={{ opacity: 1, transform: 'translateY(0)' }}
-            exit={{ opacity: 0, transform: 'translateY(-6px)' }}
-            transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
-            className="border-t border-border px-6 py-4 sm:px-12 lg:hidden"
+            exit={{ opacity: 0, transform: 'translateY(-4px)' }}
+            transition={{ duration: 0.15, ease: [0, 0, 0.2, 1] }}
+            className="border-t border-[var(--outline)] bg-[var(--surface-container-low)] px-[20px] py-[20px] min-[880px]:hidden"
           >
-            <div className="grid gap-6 sm:grid-cols-2">
+            <div className="mx-auto flex max-w-[1200px] flex-col gap-[6px]">
               {groups.map((g) => (
                 <div key={g.label}>
                   {g.items?.length ? (
                     <>
-                      <p className="mb-1.5 px-1 text-xs text-muted-foreground">{g.label}</p>
-                      <ul>
+                      <p className="ds-code mb-[6px] px-[6px]">{g.label}</p>
+                      <ul className="flex flex-col gap-[2px]">
                         {g.items.map((it) => (
                           <li key={it.href}>
-                            <Link to={it.href} className={cn(menuItem, 'items-center')} onClick={() => setMobileOpen(false)} aria-current={it.active ? 'page' : undefined}>
+                            <Link
+                              to={it.href}
+                              className={menuItem}
+                              onClick={() => setMobileOpen(false)}
+                              aria-current={it.active ? 'page' : undefined}
+                            >
                               {it.icon}
-                              <span className="text-sm font-medium">{it.label}</span>
+                              <span className="text-[14px] font-medium">{it.label}</span>
                             </Link>
                           </li>
                         ))}
                       </ul>
                     </>
                   ) : (
-                    <Link to={g.href ?? '/'} className={cn(menuItem, 'text-sm font-medium')} onClick={() => setMobileOpen(false)}>
+                    <Link
+                      to={g.href ?? '/'}
+                      className={cn(menuItem, 'min-h-11 items-center text-[16px]')}
+                      onClick={() => setMobileOpen(false)}
+                      aria-current={g.active ? 'page' : undefined}
+                    >
                       {g.label}
                     </Link>
                   )}
                 </div>
               ))}
+              <div className="mt-[12px] border-t border-[var(--outline)] pt-[12px]">
+                <Link
+                  to="/contact"
+                  onClick={() => setMobileOpen(false)}
+                  className="inline-flex h-10 w-full items-center justify-center rounded-[6px] bg-[var(--primary)] px-[16px] text-[14px] font-medium text-[var(--on-primary)] transition-colors duration-150 hover:bg-[var(--primary-hover)] focus-ring"
+                >
+                  Let’s talk
+                </Link>
+              </div>
             </div>
           </motion.div>
         )}
@@ -133,14 +145,13 @@ export function Navbar({
 }
 
 const navLink =
-  'inline-flex h-9 cursor-pointer items-center gap-1 rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors duration-150 outline-none hover:bg-accent/60 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-expanded:bg-accent/60 aria-expanded:text-foreground data-[active]:text-foreground'
+  'inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap text-[14px] leading-[1.43] font-normal text-[var(--on-surface-variant)] transition-colors duration-150 ease-[cubic-bezier(0.4,0,0.2,1)] outline-none hover:text-[var(--on-surface)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus-ring)] data-[active]:font-medium data-[active]:text-[var(--on-surface)]'
 
 const menuItem =
-  'flex items-start gap-3 rounded-lg px-3 py-2 outline-none transition-colors duration-150 hover:bg-accent/60 hover:text-brand focus-visible:bg-accent/60 focus-visible:text-brand aria-[current=page]:bg-accent/60'
+  'flex items-start gap-[12px] rounded-[6px] px-[12px] py-[8px] text-[var(--on-surface-variant)] outline-none transition-colors duration-150 hover:bg-[var(--outline-hover)] hover:text-[var(--on-surface)] focus-visible:bg-[var(--outline-hover)] focus-visible:text-[var(--on-surface)] aria-[current=page]:bg-[var(--outline-hover)] aria-[current=page]:font-medium aria-[current=page]:text-[var(--on-surface)]'
 
-const panel = 'rounded-xl border border-border bg-popover p-2'
+const panel = 'rounded-[6px] bg-[var(--surface-container-low)] p-[6px] shadow-[var(--shadow-raised)]'
 
-/** chaicode.com's single menu: every link behind the morphing button. */
 function MenuDropdown({ links }: { links: NavLink[] }) {
   const [open, setOpen] = React.useState(false)
   return (
@@ -148,16 +159,14 @@ function MenuDropdown({ links }: { links: NavLink[] }) {
       <DropdownMenuTrigger aria-label={open ? 'Close menu' : 'Open menu'} className={menuToggleClass}>
         <MenuGlyph open={open} />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-48 p-2 max-sm:w-[85dvw]">
+      <DropdownMenuContent align="end" className="w-48 p-[6px] max-sm:w-[85dvw]">
         {links.map((l) => (
-          // The item takes the pointer and the keyboard, then follows its
-          // link, so Enter works and an external link opens only once.
           <DropdownMenuItem
             key={l.href}
-            className="p-2 px-3 text-base focus:bg-transparent"
+            className="px-[12px] py-[8px] text-[14px]"
             onSelect={(e) => (e.currentTarget as HTMLElement).querySelector('a')?.click()}
           >
-            <Link to={l.href} tabIndex={-1} className="pointer-events-none flex items-center gap-2">
+            <Link to={l.href} tabIndex={-1} className="pointer-events-none flex items-center gap-[8px]">
               {l.icon}
               {l.label}
             </Link>
@@ -168,11 +177,6 @@ function MenuDropdown({ links }: { links: NavLink[] }) {
   )
 }
 
-/**
- * One inline group. Hover opens it, a click pins it open, Escape or a click
- * outside closes it. A click on a menu that hover already opened keeps it
- * open, or every mouse user would shut it with the click they meant to open it.
- */
 function NavMenu({ group }: { group: NavGroup; key?: React.Key }) {
   const [open, setOpenState] = React.useState(false)
   const ref = React.useRef<HTMLDivElement>(null)
@@ -232,7 +236,7 @@ function NavMenu({ group }: { group: NavGroup; key?: React.Key }) {
     >
       <button type="button" onClick={toggle} aria-expanded={open} aria-controls={menuId} data-active={group.active || undefined} className={navLink}>
         {group.label}
-        <ChevronDown className="size-3 opacity-70" aria-hidden="true" />
+        <ChevronDown className="size-3.5 opacity-70" aria-hidden="true" />
       </button>
       <AnimatePresence>
         {open && (
@@ -241,15 +245,15 @@ function NavMenu({ group }: { group: NavGroup; key?: React.Key }) {
             initial={{ opacity: 0, transform: 'translateY(4px)' }}
             animate={{ opacity: 1, transform: 'translateY(0)' }}
             exit={{ opacity: 0, transform: 'translateY(4px)' }}
-            transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
-            className={cn(panel, 'absolute top-full left-0 mt-2', group.columns === 2 ? 'grid w-[34rem] grid-cols-2 gap-0.5' : 'w-[19rem]')}
+            transition={{ duration: 0.15, ease: [0, 0, 0.2, 1] }}
+            className={cn(panel, 'absolute top-full left-0 mt-[8px]', group.columns === 2 ? 'grid w-[34rem] grid-cols-2 gap-[2px]' : 'w-[19rem]')}
           >
             {group.items!.map((it) => (
               <Link key={it.href} to={it.href} className={menuItem} onClick={() => setOpen(false)} aria-current={it.active ? 'page' : undefined}>
-                {it.icon && <span className="mt-0.5 shrink-0 text-muted-foreground">{it.icon}</span>}
+                {it.icon && <span className="mt-0.5 shrink-0 text-[var(--on-surface-variant)]">{it.icon}</span>}
                 <span className="min-w-0">
-                  <span className="block text-[13.5px] font-medium">{it.label}</span>
-                  {it.description && <span className="mt-0.5 block text-[12.5px] leading-snug text-muted-foreground">{it.description}</span>}
+                  <span className="block text-[14px] font-medium text-[var(--on-surface)]">{it.label}</span>
+                  {it.description && <span className="mt-0.5 block text-[12px] leading-[1.5] text-[var(--on-surface-variant)]">{it.description}</span>}
                 </span>
               </Link>
             ))}

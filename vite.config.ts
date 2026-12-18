@@ -1,15 +1,22 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import {defineConfig, loadEnv} from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import chatHandler from './api/chat.js';
 
-export default defineConfig(({mode}) => {
+export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '.', '');
   // Dev middleware runs in Node (never shipped to the browser), so the key
-  // stays server-side. loadEnv doesn't touch process.env, so set it here.
-  process.env.GEMINI_API_KEY = env.GEMINI_API_KEY || process.env.GEMINI_API_KEY;
-  process.env.GEMINI_MODEL = env.GEMINI_MODEL || process.env.GEMINI_MODEL || 'gemini-3.8-flash';
+  // stays server-side. Only assign when truthy so undefined isn't coerced to "undefined".
+  const geminiApiKey = (env.GEMINI_API_KEY || process.env.GEMINI_API_KEY || '').trim();
+  if (geminiApiKey) {
+    process.env.GEMINI_API_KEY = geminiApiKey;
+  }
+  const geminiModel = (env.GEMINI_MODEL || process.env.GEMINI_MODEL || '').trim();
+  if (geminiModel) {
+    process.env.GEMINI_MODEL = geminiModel;
+  }
+
   return {
     plugins: [
       react(),
@@ -17,6 +24,9 @@ export default defineConfig(({mode}) => {
       {
         name: 'dev-api-chat',
         configureServer(server) {
+          server.middlewares.use('/api/chat', chatHandler);
+        },
+        configurePreviewServer(server) {
           server.middlewares.use('/api/chat', chatHandler);
         },
       },

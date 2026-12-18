@@ -5,7 +5,7 @@ import { Button } from '../components/ui/Button';
 import { SEO } from '../components/ui/SEO';
 
 export const NotFoundPage: React.FC = () => {
-  const content = useRef<HTMLElement>(null);
+  const content = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -17,8 +17,8 @@ export const NotFoundPage: React.FC = () => {
         gsap.from('[data-404-enter]', {
           autoAlpha: 0,
           y: 12,
-          duration: 0.5,
-          stagger: 0.08,
+          duration: 0.4,
+          stagger: 0.06,
           ease: 'power2.out',
         });
       }, content.current);
@@ -37,27 +37,38 @@ export const NotFoundPage: React.FC = () => {
         description="The page you're looking for doesn't exist or may have moved. Return to ExDevX or contact our team."
         noindex
       />
-      <section className="home-theme relative isolate flex min-h-[calc(100svh-9rem)] items-center overflow-hidden py-20 text-center sm:py-28">
+      <section className="relative isolate flex min-h-[calc(100svh-9rem)] items-center overflow-hidden bg-[var(--background)] py-[80px] text-center">
         <Container size="narrow" className="w-full">
           <div ref={content}>
-            <p data-404-enter className="font-mono text-xs font-medium tracking-[0.2em] text-[var(--muted)]">
+            <p data-404-enter className="ds-code text-[var(--on-surface-muted)]">
               Error code: 404
             </p>
-            <p data-404-enter aria-hidden="true" className="mt-4 font-display text-[clamp(7rem,27vw,17rem)] font-semibold leading-[0.78] tracking-[-0.09em] text-[var(--text)]">
+            <p
+              data-404-enter
+              aria-hidden="true"
+              className="mt-[20px] font-display text-[clamp(6rem,24vw,14rem)] font-normal leading-[0.82] tracking-[-0.06em] text-[var(--on-surface)]"
+            >
               404
             </p>
-            <h1 id="not-found-title" data-404-enter className="mt-8 font-display text-3xl font-semibold leading-tight tracking-tight text-[var(--text)] sm:text-5xl">
+            <h1
+              id="not-found-title"
+              data-404-enter
+              className="mt-[28px] font-display text-[length:var(--type-section)] font-[450] leading-[var(--leading-display)] tracking-[var(--tracking-display)] text-[var(--on-surface)] text-balance"
+            >
               Lost in the digital space.
             </h1>
-            <p data-404-enter className="mx-auto mt-4 max-w-xl font-sans text-base leading-relaxed text-[var(--muted)] sm:text-lg">
+            <p
+              data-404-enter
+              className="mx-auto mt-[20px] max-w-xl font-sans text-[16px] leading-[1.5] text-[var(--on-surface-variant)]"
+            >
               The page you’re looking for doesn’t exist, may have moved, or is temporarily unavailable.
             </p>
-            <div data-404-enter className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <Button to="/" variant="primary" size="lg" className="home-primary-button">
+            <div data-404-enter className="mt-[32px] flex flex-wrap items-center justify-center gap-[12px]">
+              <Button to="/" variant="primary" size="lg">
                 <Home aria-hidden="true" className="mr-2 h-4 w-4" />
                 Back to Home
               </Button>
-              <Button to="/contact" variant="outline-on-dark" size="lg">
+              <Button to="/contact" variant="outline" size="lg">
                 <Mail aria-hidden="true" className="mr-2 h-4 w-4" />
                 Contact Us
               </Button>

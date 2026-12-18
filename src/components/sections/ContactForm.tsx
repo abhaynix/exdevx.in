@@ -68,44 +68,65 @@ export const ContactForm: React.FC<ContactFormProps> = ({ initialService, headin
     }
   };
 
+  const fieldClass =
+    'w-full min-h-10 rounded-[6px] bg-[var(--surface-container-low)] px-[12px] py-[8px] text-[14px] leading-[1.43] text-[var(--on-surface)] shadow-[var(--shadow-outline)] transition-shadow duration-150 placeholder:text-[var(--on-surface-muted)] hover:shadow-[0_0_0_1px_rgba(0,0,0,0.2)] focus:outline-2 focus:outline-offset-0 focus:outline-[var(--focus-ring)]';
+
   return (
-    <div className="card-chai bg-[var(--surface)] p-5 sm:p-8 rounded-lg">
-      <div className="mb-7 border-b border-[var(--text)]/10 pb-5">
-        <Heading className="font-display text-2xl sm:text-3xl font-semibold leading-tight tracking-tight text-[var(--dark)] mb-2">
+    <div className="rounded-[20px] bg-[var(--surface-container-low)] p-[24px] shadow-[var(--shadow-raised)] min-[601px]:p-[32px]">
+      <div className="mb-[24px] border-b border-[var(--outline)] pb-[20px]">
+        <Heading className="mb-[6px] font-display text-[24px] font-[450] leading-[1.33] tracking-[-0.04em] text-[var(--on-surface)]">
           Project inquiry
         </Heading>
-        <p className="text-sm font-sans text-[var(--text-secondary)] leading-relaxed">
+        <p className="font-sans text-[14px] leading-[1.43] text-[var(--on-surface-variant)]">
           Name · contact details · service · project overview
         </p>
       </div>
 
-      {/* Accessible aria-live status message */}
-      <div aria-live="polite" className="mb-4">
+      <div aria-live="polite" className="mb-[16px]">
         {submissionStatus === 'success' && (
-          <div className="form-feedback p-4 bg-[var(--success-bg)] border border-[var(--success-border)] text-[var(--text-primary)] rounded-xs flex items-start gap-3 text-sm">
-            <CheckCircle2 className="w-5 h-5 text-[var(--success)] shrink-0 mt-0.5" />
+          <div className="form-feedback flex items-start gap-[12px] rounded-[6px] bg-[var(--success-bg)] p-[16px] text-[14px] text-[var(--on-surface)] shadow-[var(--shadow-outline)]">
+            <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-[var(--success)]" aria-hidden="true" />
             <div>
-              <p className="font-semibold">Continue in WhatsApp</p>
-              <p className="text-xs text-[var(--text-secondary)] mt-1">{statusMessage || 'Review and send your prefilled message. If WhatsApp did not open automatically, use the link below. Your form entries remain here.'}</p>
-              {whatsappLink && <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[var(--primary)] underline">Open WhatsApp conversation <ArrowUpRight className="h-3 w-3" /></a>}
+              <p className="font-medium text-[var(--on-surface)]">Continue in WhatsApp</p>
+              <p className="mt-[4px] text-[14px] leading-[1.43] text-[var(--on-surface-variant)]">
+                {statusMessage || 'Review and send your prefilled message. If WhatsApp did not open automatically, use the link below. Your form entries remain here.'}
+              </p>
+              {whatsappLink && (
+                <a
+                  href={whatsappLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-[8px] inline-flex items-center gap-1 text-[14px] font-medium text-[var(--on-surface)] underline underline-offset-4 focus-ring"
+                >
+                  Open WhatsApp conversation <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                </a>
+              )}
             </div>
           </div>
         )}
 
         {submissionStatus === 'error' && (
-          <div className="form-feedback p-4 bg-[var(--error-bg)] border border-[var(--error-border)] text-[var(--text-primary)] rounded-xs flex items-start gap-3 text-sm">
-            <AlertCircle className="w-5 h-5 text-[var(--error)] shrink-0 mt-0.5" />
+          <div className="form-feedback flex items-start gap-[12px] rounded-[6px] border border-[var(--error-border)] bg-[var(--error-bg)] p-[16px] text-[14px] text-[var(--on-surface)]">
+            <AlertCircle className="mt-0.5 size-5 shrink-0 text-[var(--error)]" aria-hidden="true" />
             <div>
-              <p className="font-semibold">Notice</p>
-              <p className="text-xs text-[var(--text-secondary)] mt-1">{statusMessage}</p>
-              {whatsappLink && <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[var(--primary)] underline">Open WhatsApp conversation <ArrowUpRight className="h-3 w-3" /></a>}
+              <p className="font-medium text-[var(--error)]">Notice</p>
+              <p className="mt-[4px] text-[14px] leading-[1.43] text-[var(--on-surface-variant)]">{statusMessage}</p>
+              {whatsappLink && (
+                <a
+                  href={whatsappLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-[8px] inline-flex items-center gap-1 text-[14px] font-medium text-[var(--on-surface)] underline underline-offset-4 focus-ring"
+                >
+                  Open WhatsApp conversation <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                </a>
+              )}
             </div>
           </div>
         )}
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-6" noValidate>
-        {/* Anti-spam honeypot (hidden from screen readers & users) */}
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-[20px]" noValidate>
         <div className="hidden" aria-hidden="true">
           <label htmlFor="website_url_honeypot">Leave blank</label>
           <input
@@ -117,64 +138,74 @@ export const ContactForm: React.FC<ContactFormProps> = ({ initialService, headin
           />
         </div>
 
-        {/* Row 1: Name and Email */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-[16px] min-[601px]:grid-cols-2">
           <div>
-            <label htmlFor="name" className="block text-sm font-sans font-semibold text-[var(--text)] mb-2">
-              Your name <span aria-hidden="true" className="text-[var(--accent-bright)]">*</span><span className="sr-only"> (required)</span>
+            <label htmlFor="name" className="mb-[6px] block font-sans text-[14px] font-medium leading-[1.43] text-[var(--on-surface)]">
+              Your name <span aria-hidden="true" className="text-[var(--on-surface-variant)]">*</span><span className="sr-only"> (required)</span>
             </label>
             <input
               id="name"
               type="text"
               placeholder="e.g. Abhay Jadhav"
-              className="w-full min-h-11 bg-[var(--surface)] border border-[var(--control-border)] px-4 py-2.5 text-sm text-[var(--text)] rounded-md transition-colors placeholder:text-[var(--text-secondary)] focus:border-[var(--focus-ring)] focus-ring"
+              className={fieldClass}
               {...register('name')}
               aria-invalid={errors.name ? 'true' : 'false'}
               aria-describedby={errors.name ? 'name-error' : undefined}
               required
             />
             {errors.name && (
-              <p id="name-error" role="alert" className="form-feedback text-xs text-[var(--error)] font-sans mt-1">{errors.name.message}</p>
+              <p id="name-error" role="alert" className="form-feedback mt-[4px] font-sans text-[12px] text-[var(--error)]">{errors.name.message}</p>
             )}
           </div>
 
           <div>
-            <label htmlFor="email" className="block text-sm font-sans font-semibold text-[var(--text)] mb-2">
-              Work email <span aria-hidden="true" className="text-[var(--accent-bright)]">*</span><span className="sr-only"> (required)</span>
+            <label htmlFor="email" className="mb-[6px] block font-sans text-[14px] font-medium leading-[1.43] text-[var(--on-surface)]">
+              Work email <span aria-hidden="true" className="text-[var(--on-surface-variant)]">*</span><span className="sr-only"> (required)</span>
             </label>
             <input
               id="email"
               type="email"
               placeholder="e.g. abhay@exdevx.in"
-              className="w-full min-h-11 bg-[var(--surface)] border border-[var(--control-border)] px-4 py-2.5 text-sm text-[var(--text)] rounded-md transition-colors placeholder:text-[var(--text-secondary)] focus:border-[var(--focus-ring)] focus-ring"
+              className={fieldClass}
               {...register('email')}
               aria-invalid={errors.email ? 'true' : 'false'}
               aria-describedby={errors.email ? 'email-error' : undefined}
               required
             />
             {errors.email && (
-              <p id="email-error" role="alert" className="form-feedback text-xs text-[var(--error)] font-sans mt-1">{errors.email.message}</p>
+              <p id="email-error" role="alert" className="form-feedback mt-[4px] font-sans text-[12px] text-[var(--error)]">{errors.email.message}</p>
             )}
           </div>
         </div>
 
         <div>
-          <label htmlFor="phone" className="block text-sm font-sans font-semibold text-[var(--text)] mb-2">
-            WhatsApp number <span className="font-normal text-[var(--text-secondary)]">(Important)</span>
+          <label htmlFor="phone" className="mb-[6px] block font-sans text-[14px] font-medium leading-[1.43] text-[var(--on-surface)]">
+            WhatsApp number <span className="font-normal text-[var(--on-surface-variant)]">(optional)</span>
           </label>
-          <input id="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="+91 70204 01094" className="w-full min-h-11 bg-[var(--surface)] border border-[var(--control-border)] px-4 py-2.5 text-sm text-[var(--text)] rounded-md transition-colors placeholder:text-[var(--text-secondary)] focus:border-[var(--focus-ring)] focus-ring" {...register('phone', { setValueAs: (value: string) => value.replace(/[\s()-]/g, '') })} aria-invalid={errors.phone ? 'true' : 'false'} aria-describedby={errors.phone ? 'phone-error' : undefined} />
-          {errors.phone && <p id="phone-error" role="alert" className="form-feedback text-xs text-[var(--error)] font-sans mt-1">{errors.phone.message}</p>}
+          <input
+            id="phone"
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            placeholder="+91 70204 01094"
+            className={fieldClass}
+            {...register('phone', { setValueAs: (value: string) => value.replace(/[\s()-]/g, '') })}
+            aria-invalid={errors.phone ? 'true' : 'false'}
+            aria-describedby={errors.phone ? 'phone-error' : undefined}
+          />
+          {errors.phone && (
+            <p id="phone-error" role="alert" className="form-feedback mt-[4px] font-sans text-[12px] text-[var(--error)]">{errors.phone.message}</p>
+          )}
         </div>
 
-        {/* Row 2: Service & Budget */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-[16px] min-[601px]:grid-cols-2">
           <div>
-            <label htmlFor="service" className="block text-sm font-sans font-semibold text-[var(--text)] mb-2">
-              Service <span aria-hidden="true" className="text-[var(--accent-bright)]">*</span><span className="sr-only"> (required)</span>
+            <label htmlFor="service" className="mb-[6px] block font-sans text-[14px] font-medium leading-[1.43] text-[var(--on-surface)]">
+              Service <span aria-hidden="true" className="text-[var(--on-surface-variant)]">*</span><span className="sr-only"> (required)</span>
             </label>
             <select
               id="service"
-              className="w-full min-h-11 bg-[var(--surface)] border border-[var(--control-border)] px-4 py-2.5 text-sm text-[var(--text)] rounded-md transition-colors focus:border-[var(--focus-ring)] focus-ring"
+              className={fieldClass}
               {...register('service')}
               aria-invalid={errors.service ? 'true' : 'false'}
               aria-describedby={errors.service ? 'service-error' : undefined}
@@ -190,19 +221,18 @@ export const ContactForm: React.FC<ContactFormProps> = ({ initialService, headin
               <option value="Full Digital Overhaul">Full Digital Overhaul</option>
             </select>
             {errors.service && (
-              <p id="service-error" role="alert" className="form-feedback text-xs text-[var(--error)] font-sans mt-1">{errors.service.message}</p>
+              <p id="service-error" role="alert" className="form-feedback mt-[4px] font-sans text-[12px] text-[var(--error)]">{errors.service.message}</p>
             )}
           </div>
 
           <div>
-            <label htmlFor="budget" className="block text-sm font-sans font-semibold text-[var(--text)] mb-2">
+            <label htmlFor="budget" className="mb-[6px] block font-sans text-[14px] font-medium leading-[1.43] text-[var(--on-surface)]">
               Indicative budget
             </label>
             <select
               id="budget"
-              className="w-full min-h-11 bg-[var(--surface)] border border-[var(--control-border)] px-4 py-2.5 text-sm text-[var(--text)] rounded-md transition-colors focus:border-[var(--focus-ring)] focus-ring"
+              className={fieldClass}
               {...register('budget')}
-              aria-describedby="budget-note"
             >
               <option value="Not specified">Flexible / Scoping</option>
               <option value="₹8k–₹25k">₹8k–₹25k</option>
@@ -210,51 +240,48 @@ export const ContactForm: React.FC<ContactFormProps> = ({ initialService, headin
               <option value="₹75k–₹1.5L">₹75k–₹1.5L</option>
               <option value="₹1.5L–₹3.5L">₹1.5L–₹3.5L</option>
             </select>
-            </div>
+          </div>
         </div>
 
-        {/* Row 3: Message */}
         <div>
-          <label htmlFor="message" className="block text-sm font-sans font-semibold text-[var(--text)] mb-2">
-            Project overview <span aria-hidden="true" className="text-[var(--accent-bright)]">*</span><span className="sr-only"> (required)</span>
+          <label htmlFor="message" className="mb-[6px] block font-sans text-[14px] font-medium leading-[1.43] text-[var(--on-surface)]">
+            Project overview <span aria-hidden="true" className="text-[var(--on-surface-variant)]">*</span><span className="sr-only"> (required)</span>
           </label>
           <textarea
             id="message"
             rows={4}
             placeholder="Tell us about the product challenge, technical expectations, or current bottlenecks…"
-            className="w-full min-h-32 bg-[var(--surface)] border border-[var(--control-border)] px-4 py-3 text-sm leading-relaxed text-[var(--text)] rounded-md transition-colors placeholder:text-[var(--text-secondary)] focus:border-[var(--focus-ring)] focus-ring resize-y"
+            className={`${fieldClass} min-h-28 resize-y py-[10px] leading-[1.5]`}
             {...register('message')}
             aria-invalid={errors.message ? 'true' : 'false'}
             aria-describedby={errors.message ? 'message-error' : undefined}
             required
           />
           {errors.message && (
-            <p id="message-error" role="alert" className="form-feedback text-xs text-[var(--error)] font-sans mt-1">{errors.message.message}</p>
+            <p id="message-error" role="alert" className="form-feedback mt-[4px] font-sans text-[12px] text-[var(--error)]">{errors.message.message}</p>
           )}
         </div>
 
-        {/* Submit Button & Fast Tracks */}
-        <div className="pt-6 flex flex-col items-start gap-4 border-t border-[var(--text)]/10">
+        <div className="flex flex-col items-start gap-[12px] border-t border-[var(--outline)] pt-[20px]">
           <Button
             type="submit"
             variant="primary"
-            size="md"
+            size="lg"
             disabled={submissionStatus === 'loading'}
-            iconRight={null}
-            className="min-h-11 w-full sm:w-auto !bg-[var(--accent-primary)] !text-[var(--on-accent)] transition-[background-color,filter,transform] hover:!bg-[var(--accent-hover)] dark:!bg-[#a27b3e] dark:!text-[#101114] dark:hover:!bg-[#b18a51] hover:brightness-110"
+            className="w-full min-[601px]:w-auto"
           >
             {submissionStatus === 'loading' ? (
-              <span className="flex items-center gap-2">
-                <Loader2 className="w-4 h-4 animate-spin" />
+              <span className="flex items-center gap-[8px]">
+                <Loader2 className="size-4 animate-spin" aria-hidden="true" />
                 Opening WhatsApp…
               </span>
             ) : (
-              'Continue with WhatsApp →'
+              'Continue with WhatsApp'
             )}
           </Button>
-          <p className="max-w-prose text-sm leading-relaxed text-[var(--text-secondary)]">
-            Your inquiry opens in WhatsApp for you to review and send. No form details are emailed automatically. See our{' '}
-            <Link to="/privacy-policy" className="font-medium text-[var(--primary)] underline underline-offset-2 focus-ring rounded-sm">Privacy Policy</Link>.
+          <p className="max-w-prose text-[14px] leading-[1.43] text-[var(--on-surface-variant)]">
+            Your inquiry opens in WhatsApp for you to review and send. No form details are emailed automatically. Budget ranges are indicative. See our{' '}
+            <Link to="/privacy-policy" className="font-medium text-[var(--on-surface)] underline underline-offset-4 focus-ring">Privacy Policy</Link>.
           </p>
         </div>
       </form>

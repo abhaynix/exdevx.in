@@ -16,10 +16,6 @@ function ActionLink({ action, className, children }: { action: Action; className
   return <Link to={action.href} className={className}>{children}</Link>
 }
 
-/**
- * Split hero: copy on the left, one real product on the right. Text-only
- * buttons (no decorative arrows), no badge animation, no masked media.
- */
 export function Hero({
   badge,
   title,
@@ -46,8 +42,16 @@ export function Hero({
           {children && <p data-hero="copy" className="home-hero-lead">{children}</p>}
           {(primary || secondary) && (
             <div data-hero="actions" className="home-hero-actions">
-              {primary && <ActionLink action={primary} className={buttonVariants({ variant: 'solid' })}>{primary.label}</ActionLink>}
-              {secondary && <ActionLink action={secondary} className={buttonVariants({ variant: 'outline' })}>{secondary.label}</ActionLink>}
+              {primary && (
+                <ActionLink action={primary} className={buttonVariants({ variant: 'solid', size: 'lg' })}>
+                  {primary.label}
+                </ActionLink>
+              )}
+              {secondary && (
+                <ActionLink action={secondary} className={buttonVariants({ variant: 'outline', size: 'lg' })}>
+                  {secondary.label}
+                </ActionLink>
+              )}
             </div>
           )}
         </div>

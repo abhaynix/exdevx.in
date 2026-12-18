@@ -8,12 +8,14 @@
     "build": "tsx scripts/prerender.ts",
     "build:client": "vite build",
     "preview": "vite preview",
+    "start": "node server.ts",
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit",
     "test": "node --test",
     "shots": "node scripts/capture-screenshots.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
     "@fontsource-variable/geist-mono": "^5.3.0",
     "@fontsource-variable/onest": "^5.3.1",
     "@google/genai": "^2.28.0",

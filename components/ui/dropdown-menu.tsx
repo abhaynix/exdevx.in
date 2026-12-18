@@ -18,10 +18,10 @@ const DropdownMenuRadioGroup = DropdownMenuPrimitive.RadioGroup
 const DropdownMenuSub = DropdownMenuPrimitive.Sub
 
 const panel =
-  'z-50 min-w-[10rem] overflow-x-hidden overflow-y-auto rounded-lg border border-border bg-popover p-1.5 text-popover-foreground motion-safe:data-[state=open]:animate-chai-fade'
+  'z-50 min-w-[10rem] overflow-x-hidden overflow-y-auto rounded-[6px] bg-[var(--surface-container-low)] p-[6px] text-[var(--on-surface)] shadow-[var(--shadow-raised)] motion-safe:data-[state=open]:animate-chai-fade'
 
 const item =
-  "relative flex cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-[15px] outline-none select-none transition-colors duration-150 focus:bg-accent/60 focus:text-brand data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
+  "relative flex cursor-pointer items-center gap-[8px] rounded-[4px] px-[10px] py-[8px] text-[14px] leading-[1.43] text-[var(--on-surface-variant)] outline-none select-none transition-colors duration-150 focus:bg-[var(--outline-hover)] focus:text-[var(--on-surface)] data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
 
 function DropdownMenuContent({ className, sideOffset = 6, ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Content>) {
   return (

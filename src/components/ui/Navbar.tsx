@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Navbar as ChaiNavbar } from '../../../components/navbar';
+import { Navbar as SiteNavbar } from '../../../components/navbar';
 import { Button } from './Button';
 import { siteConfig } from '../../data/site';
 
@@ -10,26 +10,27 @@ export function Navbar() {
     <>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-[var(--background)] focus:px-4 focus:py-2 focus:font-semibold focus-ring"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-[20px] focus:top-[12px] focus:z-[100] focus:rounded-[6px] focus:bg-[var(--surface-container-low)] focus:px-[12px] focus:py-[6px] focus:text-[14px] focus:font-medium focus:text-[var(--on-surface)] focus:shadow-[var(--shadow-raised)] focus-ring"
       >
         Skip to main content
       </a>
-      <ChaiNavbar
+      <SiteNavbar
         layout="inline"
-        className="site-navbar home-navbar"
+        className="site-navbar"
         logo={
-          <Link to="/" className="site-navbar-brand font-onest text-xl font-semibold tracking-tight" aria-label="ExDevX home">
-            ExDev<span className="site-navbar-mark">X</span>
+          <Link to="/" className="site-navbar-brand focus-ring" aria-label="ExDevX home">
+            ExDevX
           </Link>
         }
         groups={siteConfig.navItems.map((item) => ({
           label: item.label,
           href: item.href,
-          active: location.pathname === item.href
-            || (item.href !== '/' && location.pathname.startsWith(`${item.href}/`)),
+          active:
+            location.pathname === item.href ||
+            (item.href !== '/' && location.pathname.startsWith(`${item.href}/`)),
         }))}
         actions={
-          <div className="hidden md:block">
+          <div className="hidden min-[880px]:block">
             <Button to="/contact" size="sm" variant="primary" className="site-navbar-cta">
               Let’s talk
             </Button>

@@ -9,19 +9,19 @@ interface ServiceCardProps {
 
 export const ServiceCard: React.FC<ServiceCardProps> = ({ service }) => {
   return (
-    <Card role="article" className="editorial-card p-6 sm:p-8 flex flex-col justify-between h-full">
+    <Card role="article" className="editorial-card flex h-full flex-col justify-between p-[24px] min-[601px]:p-[32px]">
       <div>
-        <h3 className="font-display text-2xl font-semibold tracking-tight text-[var(--dark)] mb-3">
+        <h3 className="mb-[8px] font-display text-[24px] font-[450] leading-[1.33] tracking-[-0.04em] text-[var(--on-surface)]">
           {service.title}
         </h3>
 
-        <p className="text-sm font-sans text-[var(--text)]/80 leading-relaxed mb-6">
+        <p className="mb-[20px] font-sans text-[16px] leading-[1.5] text-[var(--on-surface-variant)]">
           {service.shortDescription}
         </p>
 
-        <ul className="mb-6 space-y-2 border-t border-[var(--text)]/10 pt-4">
+        <ul className="mb-[20px] space-y-[6px] border-t border-[var(--outline)] pt-[16px]">
           {service.deliverables.slice(0, service.id === 'whatsapp-crm-ai' ? 4 : 3).map((item) => (
-            <li key={item} className="text-sm text-[var(--text)]/85">{item}</li>
+            <li key={item} className="text-[14px] leading-[1.43] text-[var(--on-surface-variant)]">{item}</li>
           ))}
         </ul>
       </div>
@@ -29,7 +29,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service }) => {
       <div>
         <Link
           to={`/services#${service.id}`}
-          className="inline-flex items-center text-sm font-semibold text-[var(--accent-bright)] underline underline-offset-4 hover:text-[var(--accent-hover)] focus-ring py-1"
+          className="inline-flex items-center text-[14px] font-medium text-[var(--on-surface)] underline-offset-4 transition-colors duration-150 hover:text-[var(--on-surface-variant)] hover:underline focus-ring"
         >
           View service
         </Link>

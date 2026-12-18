@@ -16,15 +16,15 @@ export const Section: React.FC<SectionProps> = ({
   ...props
 }) => {
   const toneClasses = {
-    default: 'bg-[var(--bg)] text-[var(--text)]',
-    surface: 'bg-[var(--surface)] text-[var(--text)] border-y border-[var(--text)]/5',
-    dark: 'bg-[var(--background)] text-[var(--text-primary)]',
+    default: 'bg-[var(--background)] text-[var(--on-background)]',
+    surface: 'bg-[var(--surface-container-low)] text-[var(--on-surface)] border-y border-[var(--outline)]',
+    dark: 'bg-[var(--background)] text-[var(--on-background)]',
   };
 
   return (
     <section
       id={id}
-      className={cn('py-16 sm:py-24 transition-colors', toneClasses[tone], className)}
+      className={cn('py-[56px] min-[601px]:py-[80px] transition-colors duration-150', toneClasses[tone], className)}
       {...props}
     >
       {children}

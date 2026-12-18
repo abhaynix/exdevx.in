@@ -1,10 +1,12 @@
 try {
-  const theme = localStorage.getItem('chaiui-theme');
-  document.documentElement.classList.toggle('dark', theme !== 'light');
-  document.documentElement.style.colorScheme = theme === 'light' ? 'light' : 'dark';
+  const theme = localStorage.getItem('exdevx-theme');
+  const isDark = theme === 'dark';
+  document.documentElement.classList.toggle('dark', isDark);
+  document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
   document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
-    meta.content = theme === 'light' ? '#f7f5f0' : '#08090c';
+    meta.content = isDark ? '#0A0A0A' : '#FAFAFA';
   });
 } catch {
-  document.documentElement.classList.add('dark');
+  document.documentElement.classList.remove('dark');
+  document.documentElement.style.colorScheme = 'light';
 }

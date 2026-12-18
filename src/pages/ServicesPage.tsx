@@ -7,7 +7,7 @@ import { Button } from '../components/ui/Button';
 import { Reveal } from '../components/ui/Reveal';
 import { SEO } from '../components/ui/SEO';
 import { getServicesSchema } from '../lib/seo';
-import { CheckCircle2, ArrowRight, Server, Shield, Zap, Terminal } from 'lucide-react';
+import { Check } from 'lucide-react';
 
 export const ServicesPage: React.FC = () => {
   return (
@@ -18,25 +18,21 @@ export const ServicesPage: React.FC = () => {
         schema={getServicesSchema()}
       />
 
-      {/* Hero Header */}
-      <section className="pt-16 pb-20 border-b border-[var(--text)]/10 bg-[var(--bg)]">
+      <section className="border-b border-[var(--outline)] bg-[var(--background)] pb-[56px] pt-[56px] min-[601px]:pb-[80px] min-[601px]:pt-[80px]">
         <Container>
           <Reveal>
-            <div className="text-xs font-mono tracking-wide text-[var(--primary)] font-semibold mb-4">
-              Services
-            </div>
-            <h1 className="font-display text-4xl sm:text-6xl font-medium tracking-tight text-[var(--dark)] max-w-4xl leading-tight">
+            <p className="ds-code mb-[12px]">Services</p>
+            <h1 className="max-w-[820px] font-display text-[length:var(--type-hero)] font-normal leading-[var(--leading-display-mobile)] tracking-[var(--tracking-display)] text-[var(--on-surface)] text-balance min-[601px]:leading-[var(--leading-display)]">
               Software for your product and business.
             </h1>
-            <p className="mt-6 text-lg text-[var(--text)]/80 max-w-2xl font-sans leading-relaxed">
+            <p className="mt-[20px] max-w-[640px] font-sans text-[length:var(--type-body-lg)] font-[450] leading-[var(--leading-body-lg)] tracking-[var(--tracking-body-lg)] text-[var(--on-surface-variant)]">
               We design and build web applications, mobile apps, automation systems and AI integrations.
             </p>
           </Reveal>
         </Container>
       </section>
 
-      {/* Services Detail List */}
-      <div className="divide-y divide-[var(--text)]/10">
+      <div>
         {servicesData.map((service, index) => {
           const isAlternate = index % 2 === 1;
 
@@ -44,34 +40,26 @@ export const ServicesPage: React.FC = () => {
             <Section
               key={service.id}
               id={service.id}
-              tone={isAlternate ? 'surface' : 'default'}
-              className="py-20"
+              tone={isAlternate ? 'default' : 'surface'}
+              className="border-t-0 border-b border-[var(--outline)]"
             >
               <Container>
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-                  {/* Left Column: Title & Overview */}
+                <div className="grid grid-cols-1 items-start gap-[32px] lg:grid-cols-12 lg:gap-[40px]">
                   <div className="lg:col-span-5">
                     <Reveal>
-                      <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[var(--dark)] mb-4 leading-tight">
+                      <h2 className="mb-[12px] font-display text-[32px] font-[450] leading-[1.1] tracking-[-0.04em] text-[var(--on-surface)] min-[601px]:text-[40px]">
                         {service.title}
                       </h2>
 
-                      <p className="text-base text-[var(--text)]/85 leading-relaxed font-sans mb-6">
+                      <p className="mb-[20px] font-sans text-[16px] leading-[1.5] text-[var(--on-surface-variant)]">
                         {service.fullDescription}
                       </p>
 
-                      <div className="p-4 bg-[var(--bg)] border border-[var(--text)]/10 rounded-xs mb-6">
-                        <div className="text-xs font-mono tracking-wider text-[var(--text)]/50 mb-2">
-                          Technologies
-                        </div>
-                        <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs font-mono text-[var(--text)] font-semibold">
-                          {service.techStack.map((tech, idx) => (
-                            <span key={tech}>
-                              {tech}
-                              {idx < service.techStack.length - 1 && ' ·'}
-                            </span>
-                          ))}
-                        </div>
+                      <div className="mb-[24px] rounded-[6px] bg-[var(--background)] p-[16px] shadow-[var(--shadow-outline)]">
+                        <p className="ds-code mb-[6px]">Technologies</p>
+                        <p className="text-[14px] leading-[1.5] text-[var(--on-surface)]">
+                          {service.techStack.join(' · ')}
+                        </p>
                       </div>
 
                       <Button to="/contact" variant="primary" size="md">
@@ -80,25 +68,21 @@ export const ServicesPage: React.FC = () => {
                     </Reveal>
                   </div>
 
-                  {/* Right Column: Deliverables & Specifications */}
                   <div className="lg:col-span-7">
                     <Reveal delay={1}>
-                      <div className="bg-[var(--surface)] border border-[var(--text)]/10 p-6 sm:p-8 rounded-xs">
-                        <h3 className="text-xs font-mono tracking-wider text-[var(--primary)] font-bold mb-6 pb-2 border-b border-[var(--text)]/10">
+                      <div className="rounded-[20px] bg-[var(--surface-container-low)] p-[24px] shadow-[var(--shadow-raised)] min-[601px]:p-[32px]">
+                        <h3 className="ds-code mb-[20px] border-b border-[var(--outline)] pb-[12px]">
                           What we can build
                         </h3>
 
-                        <ul className="space-y-4">
-                          {service.deliverables.map((item, dIdx) => (
-                            <li key={item} className="flex items-start gap-3 text-sm text-[var(--text)]">
-                              <CheckCircle2 className="w-4 h-4 text-[var(--primary)] shrink-0 mt-0.5" />
-                              <div className="font-sans leading-relaxed">
-                                <span className="font-medium text-[var(--dark)]">{item}</span>
-                              </div>
+                        <ul className="space-y-[12px]">
+                          {service.deliverables.map((item) => (
+                            <li key={item} className="flex items-start gap-[10px] text-[15px] leading-[1.5] text-[var(--on-surface)]">
+                              <Check className="mt-1 size-4 shrink-0 text-[var(--on-surface-variant)]" aria-hidden="true" />
+                              <span>{item}</span>
                             </li>
                           ))}
                         </ul>
-
                       </div>
                     </Reveal>
                   </div>
@@ -109,65 +93,56 @@ export const ServicesPage: React.FC = () => {
         })}
       </div>
 
-      {/* Single Dark Section Band per page */}
-      <Section tone="surface">
+      <Section tone={servicesData.length % 2 === 1 ? 'default' : 'surface'} className="border-t-0">
         <Container>
           <Reveal>
             <SectionHeading
               tag="Architectural standard"
               title="How we work"
               description="A practical approach to building and maintaining software."
-
             />
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="p-6 bg-[var(--dark)]/5 border border-[var(--text)]/10 rounded-xs">
-                <h3 className="flex items-center gap-3 font-display text-xl font-medium text-[var(--dark)] mb-2">
-                  <Terminal aria-hidden="true" className="h-5 w-5 text-[var(--accent-primary)]" />
-                  Zero lock-in
-                </h3>
-                <p className="text-sm text-[var(--dark)]/80 leading-relaxed font-sans">
-                  We use familiar tools and open standards, with clear handover so your team can continue working with the code.
-                </p>
-              </div>
-
-              <div className="p-6 bg-[var(--dark)]/5 border border-[var(--text)]/10 rounded-xs">
-                <h3 className="flex items-center gap-3 font-display text-xl font-medium text-[var(--dark)] mb-2">
-                  <Zap aria-hidden="true" className="h-5 w-5 text-[var(--accent-primary)]" />
-                  Performance
-                </h3>
-                <p className="text-sm text-[var(--dark)]/80 leading-relaxed font-sans">
-                  We consider loading speed, responsive behavior and accessibility as part of implementation.
-                </p>
-              </div>
-
-              <div className="p-6 bg-[var(--dark)]/5 border border-[var(--text)]/10 rounded-xs">
-                <h3 className="flex items-center gap-3 font-display text-xl font-medium text-[var(--dark)] mb-2">
-                  <Shield aria-hidden="true" className="h-5 w-5 text-[var(--accent-primary)]" />
-                  Deterministic AI output
-                </h3>
-                <p className="text-sm text-[var(--dark)]/80 leading-relaxed font-sans">
-                  We constrain LLMs via strict Pydantic and JSON schemas, assertive fallbacks, and bounded agent memory. We design AI integrations around the needs and constraints of each use case.
-                </p>
-              </div>
+            <div className="grid grid-cols-1 gap-[20px] md:grid-cols-3">
+              {[
+                {
+                  title: 'Zero lock-in',
+                  body: 'We use familiar tools and open standards, with clear handover so your team can continue working with the code.',
+                },
+                {
+                  title: 'Performance',
+                  body: 'We consider loading speed, responsive behavior and accessibility as part of implementation.',
+                },
+                {
+                  title: 'Deterministic AI output',
+                  body: 'We constrain LLMs via strict Pydantic and JSON schemas, assertive fallbacks, and bounded agent memory. We design AI integrations around the needs and constraints of each use case.',
+                },
+              ].map((pillar) => (
+                <div key={pillar.title} className="rounded-[20px] bg-[var(--surface-container-low)] p-[24px] shadow-[var(--shadow-raised)]">
+                  <h3 className="mb-[8px] font-display text-[20px] font-[450] leading-[1.33] tracking-[-0.03em] text-[var(--on-surface)]">
+                    {pillar.title}
+                  </h3>
+                  <p className="font-sans text-[14px] leading-[1.5] text-[var(--on-surface-variant)]">
+                    {pillar.body}
+                  </p>
+                </div>
+              ))}
             </div>
           </Reveal>
         </Container>
       </Section>
 
-      {/* Bottom CTA Band */}
-      <Section tone="default">
+      <Section tone={servicesData.length % 2 === 1 ? 'surface' : 'default'} className="border-t-0">
         <Container>
-          <div className="bg-[var(--surface)] border border-[var(--text)]/10 p-8 sm:p-12 text-center max-w-3xl mx-auto rounded-xs">
-            <h2 className="font-display text-3xl font-semibold text-[var(--dark)] mb-4">
+          <div className="mx-auto max-w-[760px] rounded-[20px] bg-[var(--surface-container-low)] p-[32px] text-center shadow-[var(--shadow-raised)] min-[601px]:p-[48px]">
+            <h2 className="mb-[12px] font-display text-[32px] font-[450] leading-[1.1] tracking-[-0.04em] text-[var(--on-surface)] min-[601px]:text-[40px]">
               Need a custom engineering scope?
             </h2>
-            <p className="text-sm font-sans text-[var(--text)]/80 mb-8 max-w-lg mx-auto">
+            <p className="mx-auto mb-[24px] max-w-lg font-sans text-[16px] leading-[1.5] text-[var(--on-surface-variant)]">
               We offer technical architecture reviews, code audits, and full-cycle development sprints tailored to your exact milestones.
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-4">
+            <div className="flex flex-wrap items-center justify-center gap-[12px]">
               <Button to="/contact" variant="primary" size="lg">
-                Discuss Your Scope
+                Discuss your scope
               </Button>
               <Button to="/work" variant="outline" size="lg">
                 View projects

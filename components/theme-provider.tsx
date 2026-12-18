@@ -9,7 +9,7 @@ type ThemeState = {
   toggle: () => void
 }
 
-const STORAGE_KEY = 'chaiui-theme'
+const STORAGE_KEY = 'exdevx-theme'
 
 const ThemeContext = createContext<ThemeState | null>(null)
 
@@ -24,21 +24,18 @@ function readStored(storageKey: string, fallback: Theme): Theme {
 }
 
 /**
- * Dark by default, as on chaicode.com. The choice is a `dark` class on
- * <html>, kept in localStorage.
+ * Light by default, matching the design system (#FAFAFA Snow canvas).
+ * The choice is stored as a `dark` class on <html> and persisted in localStorage.
  */
 export function ThemeProvider({
   children,
-  defaultTheme = 'dark',
+  defaultTheme = 'light',
   storageKey = STORAGE_KEY,
 }: {
   children: ReactNode
   defaultTheme?: Theme
   storageKey?: string
 }) {
-  // The server cannot see localStorage, so start from the default and read
-  // the stored choice after mount. ThemeScript has already set the class,
-  // so nothing flashes in between.
   const [theme, setThemeState] = useState<Theme>(defaultTheme)
 
   useEffect(() => {
@@ -49,7 +46,7 @@ export function ThemeProvider({
     document.documentElement.classList.toggle('dark', theme === 'dark')
     document.documentElement.style.colorScheme = theme
     document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((meta) => {
-      meta.content = theme === 'dark' ? '#08090c' : '#f7f5f0'
+      meta.content = theme === 'dark' ? '#0A0A0A' : '#FAFAFA'
     })
   }, [theme])
 
@@ -84,7 +81,7 @@ export function useTheme() {
  * layout, with `suppressHydrationWarning` on <html>). In a Vite app, the same
  * script can go straight into index.html.
  */
-export function ThemeScript({ defaultTheme = 'dark', storageKey = STORAGE_KEY }: { defaultTheme?: Theme; storageKey?: string }) {
+export function ThemeScript({ defaultTheme = 'light', storageKey = STORAGE_KEY }: { defaultTheme?: Theme; storageKey?: string }) {
   const code = `(function(){try{var t=localStorage.getItem(${JSON.stringify(storageKey)});if(t!=='light'&&t!=='dark')t=${JSON.stringify(defaultTheme)};document.documentElement.classList.toggle('dark',t==='dark');document.documentElement.style.colorScheme=t}catch(e){}})()`
   return <script dangerouslySetInnerHTML={{ __html: code }} />
 }

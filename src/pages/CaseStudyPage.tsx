@@ -8,7 +8,7 @@ import { Reveal } from '../components/ui/Reveal';
 import { SEO } from '../components/ui/SEO';
 import { getBreadcrumbSchema, getCaseStudySchema } from '../lib/seo';
 import NotFoundPage from './NotFoundPage';
-import { ArrowLeft, ArrowUpRight, CheckCircle2, Layers, Cpu, Check } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 
 export const CaseStudyPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -18,7 +18,6 @@ export const CaseStudyPage: React.FC = () => {
     return <NotFoundPage />;
   }
 
-  // Find next project for pagination
   const currentIndex = projectsData.findIndex((p) => p.slug === slug);
   const nextProject = projectsData[(currentIndex + 1) % projectsData.length];
 
@@ -38,40 +37,43 @@ export const CaseStudyPage: React.FC = () => {
         ]}
       />
 
-      {/* Case Study Header */}
-      <section className="pt-12 pb-16 sm:pb-24 border-b border-[var(--text)]/10 bg-[var(--bg)]">
+      <section className="border-b border-[var(--outline)] bg-[var(--background)] pb-[56px] pt-[40px] min-[601px]:pb-[80px] min-[601px]:pt-[64px]">
         <Container>
           <Reveal>
-            <div className="mb-8">
+            <div className="mb-[28px]">
               <Link
                 to="/work"
-                className="inline-flex items-center gap-2 text-xs font-mono font-medium text-[var(--primary)] hover:underline focus-ring py-1"
+                className="inline-flex items-center gap-[6px] text-[14px] text-[var(--on-surface-variant)] transition-colors duration-150 hover:text-[var(--on-surface)] focus-ring"
               >
-                <ArrowLeft className="w-3.5 h-3.5" />
+                <ArrowLeft className="size-4" aria-hidden="true" />
                 <span>Back to all work</span>
               </Link>
             </div>
 
-            {/* Unboxed Metadata Header */}
-            <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[var(--primary)] font-bold mb-4">
+            <div className="ds-code mb-[12px] flex flex-wrap items-center gap-[8px]">
               <span>{project.category}</span>
-              {project.client && <><span aria-hidden="true">·</span><span>{project.client}</span></>}
+              {project.client && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>{project.client}</span>
+                </>
+              )}
               <span aria-hidden="true">·</span>
-              <span>{project.year}</span>
+              <span className="tabular-nums">{project.year}</span>
             </div>
 
-            <h1 className="font-display text-4xl sm:text-6xl font-medium tracking-tight text-[var(--dark)] max-w-4xl leading-tight mb-4">
+            <h1 className="mb-[12px] max-w-[820px] font-display text-[length:var(--type-hero)] font-normal leading-[var(--leading-display-mobile)] tracking-[var(--tracking-display)] text-[var(--on-surface)] text-balance min-[601px]:leading-[var(--leading-display)]">
               {project.title}
             </h1>
 
-            <p className="text-sm font-mono tracking-wider text-[var(--text-secondary)] max-w-2xl mb-8">
+            <p className="max-w-[680px] font-sans text-[length:var(--type-body-lg)] font-[450] leading-[var(--leading-body-lg)] tracking-[var(--tracking-body-lg)] text-[var(--on-surface-variant)]">
               {project.subtitle}
             </p>
 
             {project.liveUrl && (
-              <div className="mt-8">
-                <Button href={project.liveUrl} variant="primary" size="md" iconRight={null}>
-                Visit project <ArrowUpRight className="w-4 h-4 ml-1.5" />
+              <div className="mt-[28px]">
+                <Button href={project.liveUrl} variant="primary" size="md" iconRight={<ArrowUpRight className="size-4" />}>
+                  Visit project
                 </Button>
               </div>
             )}
@@ -79,31 +81,26 @@ export const CaseStudyPage: React.FC = () => {
         </Container>
       </section>
 
-      {/* Challenge and Solution */}
-      <Section tone="surface">
+      <Section tone="surface" className="border-t-0">
         <Container size="narrow">
           <Reveal>
-            <div className="space-y-12">
+            <div className="space-y-[40px]">
               <div>
-                <h2 className="text-xs font-mono tracking-wide text-[var(--primary)] font-bold mb-3">
-                  01. The core challenge
-                </h2>
-                <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[var(--dark)] mb-4">
+                <h2 className="ds-code mb-[12px]">01. The core challenge</h2>
+                <h3 className="mb-[12px] font-display text-[28px] font-[450] leading-[1.15] tracking-[-0.04em] text-[var(--on-surface)] min-[601px]:text-[32px]">
                   Overcoming bottlenecks & infrastructural instability
                 </h3>
-                <p className="text-base text-[var(--text)]/85 leading-relaxed font-sans">
+                <p className="font-sans text-[16px] leading-[1.6] text-[var(--on-surface-variant)]">
                   {project.challenge}
                 </p>
               </div>
 
-              <div className="border-t border-[var(--text)]/10 pt-10">
-                <h2 className="text-xs font-mono tracking-wide text-[var(--primary)] font-bold mb-3">
-                  02. Engineered solution
-                </h2>
-                <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[var(--dark)] mb-4">
+              <div className="border-t border-[var(--outline)] pt-[40px]">
+                <h2 className="ds-code mb-[12px]">02. Engineered solution</h2>
+                <h3 className="mb-[12px] font-display text-[28px] font-[450] leading-[1.15] tracking-[-0.04em] text-[var(--on-surface)] min-[601px]:text-[32px]">
                   Type-safe implementation designed for resilient scale
                 </h3>
-                <p className="text-base text-[var(--text)]/85 leading-relaxed font-sans mb-6">
+                <p className="font-sans text-[16px] leading-[1.6] text-[var(--on-surface-variant)]">
                   {project.solution}
                 </p>
               </div>
@@ -112,66 +109,50 @@ export const CaseStudyPage: React.FC = () => {
         </Container>
       </Section>
 
-      {/* Single Dark Section Band: Technical Architecture */}
-      <Section tone="surface">
+      <Section tone="default">
         <Container size="narrow">
           <Reveal>
-            <div className="text-xs font-mono tracking-wide text-[var(--accent)] font-semibold mb-3">
-              03. Technical architecture
-            </div>
-            <h2 className="font-display text-2xl sm:text-3xl font-medium text-[var(--dark)] mb-6">
+            <p className="ds-code mb-[12px]">03. Technical architecture</p>
+            <h2 className="mb-[24px] font-display text-[28px] font-[450] leading-[1.15] tracking-[-0.04em] text-[var(--on-surface)] min-[601px]:text-[36px]">
               Engineering specs and architectural invariants
             </h2>
 
-            <div className="space-y-4 mb-10">
+            <ol className="mb-[32px] space-y-[12px]">
               {project.architecture.map((arch, idx) => (
-                <div
+                <li
                   key={idx}
-                  className="flex items-start gap-3 p-4 bg-[var(--dark)]/5 border border-[var(--text)]/10 rounded-xs"
+                  className="flex items-start gap-[12px] rounded-[6px] bg-[var(--surface-container-low)] p-[16px] shadow-[var(--shadow-outline)]"
                 >
-                  <Cpu className="w-4 h-4 text-[var(--accent)] shrink-0 mt-0.5" />
-                  <span className="text-sm text-[var(--dark)]/90 font-mono leading-relaxed">
+                  <span className="ds-code pt-[2px] tabular-nums">{String(idx + 1).padStart(2, '0')}</span>
+                  <span className="font-mono text-[13px] leading-[1.6] text-[var(--on-surface)]">
                     {arch}
                   </span>
-                </div>
+                </li>
               ))}
-            </div>
+            </ol>
 
-            {/* Stack Tags */}
-            <div className="border-t border-[var(--text)]/10 pt-6">
-              <div className="text-xs font-mono tracking-wider text-[var(--dark)]/60 mb-3">
-                Technologies utilized
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {project.stack.map((item) => (
-                  <span
-                    key={item}
-                    className="text-xs font-mono text-[var(--dark)] bg-[var(--bg)]/10 px-3 py-1.5 rounded-xs"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
+            <div className="border-t border-[var(--outline)] pt-[20px]">
+              <p className="ds-code mb-[8px]">Technologies utilized</p>
+              <p className="text-[14px] leading-[1.6] text-[var(--on-surface-variant)]">
+                {project.stack.join(' · ')}
+              </p>
             </div>
           </Reveal>
         </Container>
       </Section>
 
-      {/* Next Project Footer Bar */}
-      <Section tone="default" className="py-12 border-t border-[var(--text)]/10">
+      <Section tone="surface" className="border-b-0 py-[40px]">
         <Container>
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div className="flex flex-col items-start justify-between gap-[20px] sm:flex-row sm:items-center">
             <div>
-              <span className="text-xs font-mono tracking-wider text-[var(--text-secondary)]">
-                Next case study
-              </span>
-              <h3 className="font-display text-2xl font-semibold text-[var(--primary)] mt-1">
+              <p className="ds-code">Next case study</p>
+              <h3 className="mt-[4px] font-display text-[24px] font-[450] leading-[1.33] tracking-[-0.04em] text-[var(--on-surface)]">
                 {nextProject.title}
               </h3>
             </div>
 
-            <Button to={`/work/${nextProject.slug}`} variant="outline" size="md">
-              Examine Next Case Study <ArrowUpRight className="w-4 h-4 ml-1.5" />
+            <Button to={`/work/${nextProject.slug}`} variant="outline" size="md" iconRight={<ArrowUpRight className="size-4" />}>
+              Read next case study
             </Button>
           </div>
         </Container>
